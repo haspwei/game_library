@@ -1,0 +1,498 @@
+:root {
+  --bg: #03020c;
+  --bg-soft: #0e0830;
+  --text: #f2efff;
+  --text-muted: #a8a3d4;
+  /* Фон карток і панелей напівпрозорий: зірки фону ледь проглядають.
+     Під великими блоками додається розмиття, тому текст лишається читабельним.
+     Поля вводу щільніші за картку, на якій лежать */
+  --card: rgba(22, 15, 64, 0.72);
+  --field: rgba(28, 20, 78, 0.88);
+  --line: rgba(255, 255, 255, 0.13);
+  --hover: rgba(255, 255, 255, 0.08);
+  --accent: #9a8cff;
+  --accent-dark: #0d0a28;
+  --pink: #ff7eb8;
+  --glow: rgba(154, 140, 255, 0.35);
+  --header-bg: rgba(5, 3, 20, 0.72);
+  --skeleton: rgba(255, 255, 255, 0.08);
+
+  --nebula-violet: #6a47ff;
+  --nebula-pink: #d9468f;
+  --nebula-blue: #2fb8d8;
+  --nebula-opacity: 0.55;
+
+  --moon-dark: #2a1f6b;
+
+  --font-title: 'Fraunces', Georgia, serif;
+  --font-text: 'DM Sans', system-ui, sans-serif;
+
+  --navbar-height: 4rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Усі розміри на сайті задані в rem, тому шрифт сторінки визначає масштаб усього:
+   тексту, кнопок, відступів, карток і шапки. Телефони отримують менший масштаб,
+   ноутбуки базовий, а на широких моніторах він росте до 22px.
+   scroll-padding-top враховує липку шапку при переході за якорем.
+   Смуга прокрутки сторінки тонка й у кольорі сайту */
+html {
+  font-size: 15px;
+  scroll-padding-top: var(--navbar-height);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(154, 140, 255, 0.45) transparent;
+}
+
+@media (min-width: 641px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1440px) {
+  html {
+    font-size: clamp(16px, 0.55vw + 8px, 22px);
+  }
+}
+
+/* Те саме для браузерів, які не підтримують scrollbar-width і scrollbar-color */
+::-webkit-scrollbar {
+  width: 0.6rem;
+  height: 0.6rem;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(154, 140, 255, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 140, 255, 0.55);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  background: rgba(154, 140, 255, 0.4);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 120% 70% at 50% -10%, var(--bg-soft), var(--bg) 62%) fixed, var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Дуже довге слово переноситься на новий рядок і не розпирає блок */
+  overflow-wrap: break-word;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Каркас сторінки: підвал завжди внизу, навіть якщо контенту мало */
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Плавна поява вмісту при переході на іншу сторінку. Режим backwards прибирає дію
+   анімації після завершення: інакше вміст сторінки лишався б окремим шаром
+   накладання, і панелі з фіксованим положенням (наприклад, фільтри на телефоні)
+   опинялись би під шапкою */
+.app-main > * {
+  animation: page-in 0.45s ease backwards;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Центральна колонка контенту */
+.container {
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 1.375rem;
+}
+
+/* Кнопки. Рамка малюється внутрішньою тінню, а не border,
+   тому всі кнопки мають однакову геометрію і без артефактів по краях */
+.button {
+  display: inline-block;
+  padding: 0.625rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.2s;
+}
+
+.button:not(.button-primary):hover {
+  transform: translateY(-1px);
+  background-color: var(--hover);
+}
+
+/* Кольорова кнопка. Основний градієнт лежить на самій кнопці, а зворотний
+   на псевдоелементі: при наведенні він плавно проявляється поверх.
+   isolation тримає псевдоелемент під текстом і всередині кнопки */
+.button-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(120deg, var(--accent), var(--pink));
+  color: var(--accent-dark);
+  box-shadow: 0 0.5rem 1.9rem var(--glow);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.button-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, var(--pink), var(--accent));
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.button-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.75rem 2.25rem var(--glow);
+}
+
+.button-primary:hover::before {
+  opacity: 1;
+}
+
+.button-large {
+  padding: 0.875rem 1.75rem;
+  font-size: 1.02rem;
+}
+
+/* Поле вводу та випадаючий список. Фон задано через background-color,
+   щоб він не скидав стрілку списку, яка малюється фоновою картинкою */
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background-color: var(--field);
+  color: var(--text);
+  color-scheme: dark;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+.input:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+
+/* Власна стрілка замість системної: системну не можна вирівняти,
+   а в різних браузерах вона виглядає по-різному */
+select.input {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a8a3d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1rem 1rem;
+  cursor: pointer;
+}
+
+/* Розкритий список варіантів: системний список малює власний фон,
+   тому колір тексту й фону задаємо явно */
+.input option {
+  background-color: #120c34;
+  color: var(--text);
+}
+
+/* Рядок пошуку має власну кнопку очищення, системну ховаємо */
+.input[type='search'] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* Числове поле без стрілок збільшення та зменшення */
+.input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.input[type='number']::-webkit-inner-spin-button,
+.input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Статичний фон внутрішніх сторінок. Без canvas і розмиття, тому майже не
+   навантажує пристрій. Складається з чотирьох плям туманності в кутах
+   і діагональної смуги світла. Головна сторінка використовує окремий анімований фон */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70rem 44rem at 8% -10%, rgba(106, 71, 255, 0.42), transparent 62%),
+    radial-gradient(56rem 38rem at 100% 100%, rgba(217, 70, 143, 0.3), transparent 62%),
+    radial-gradient(44rem 30rem at 95% 8%, rgba(47, 184, 216, 0.18), transparent 62%),
+    radial-gradient(40rem 26rem at 40% 108%, rgba(106, 71, 255, 0.2), transparent 62%),
+    linear-gradient(
+      115deg,
+      transparent 28%,
+      rgba(154, 140, 255, 0.07) 46%,
+      rgba(255, 126, 184, 0.06) 56%,
+      transparent 72%
+    );
+}
+
+/* Дрібні зірки: десять точок у плитці 360px, яка повторюється.
+   Мерехтить увесь шар одразу, тому анімація дешева */
+.page-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 24px 40px, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(1.2px 1.2px at 150px 22px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.8px 1.8px at 260px 70px, rgba(205, 195, 255, 0.95), transparent),
+    radial-gradient(1.2px 1.2px at 330px 150px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 90px 130px, rgba(195, 228, 255, 0.85), transparent),
+    radial-gradient(1.8px 1.8px at 200px 210px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.2px 1.2px at 40px 270px, rgba(255, 205, 232, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 140px 320px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.8px 1.8px at 300px 300px, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(1.2px 1.2px at 235px 345px, rgba(205, 195, 255, 0.8), transparent);
+  background-size: 360px 360px;
+  animation: page-stars-twinkle 6s ease-in-out infinite alternate;
+}
+
+/* Рідкісні маленькі чотирипроменеві іскри, як на головній. Шість іскор різного
+   розміру й кольору лежать в одній плитці 640px, яка повторюється. Шар мерехтить
+   у протифазі до дрібних зірок */
+.page-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cpath transform='translate(80 110) scale(5)' fill='%23ffffff' fill-opacity='.6' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(262 42) scale(4)' fill='%23cdc3ff' fill-opacity='.55' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(432 212) scale(6)' fill='%23ffcde8' fill-opacity='.55' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(150 392) scale(4)' fill='%23c3e4ff' fill-opacity='.6' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(542 442) scale(5)' fill='%23ffffff' fill-opacity='.55' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(330 572) scale(6)' fill='%23cdc3ff' fill-opacity='.5' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3C/svg%3E");
+  background-size: 640px 640px;
+  animation: page-stars-twinkle 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes page-stars-twinkle {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Екран сторінки: займає висоту вікна без шапки, вміст по вертикалі посередині */
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--navbar-height));
+  padding: 4.5rem 0;
+}
+
+.section-title {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-title);
+  font-size: clamp(1.45rem, 3.5vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.section-subtitle {
+  margin-bottom: 2.1rem;
+  color: var(--text-muted);
+}
+
+/* Заголовки внутрішніх сторінок: крупніший білий текст з м'яким світінням і парою
+   маленьких іскор після нього. Іскри малюються фоном псевдоелемента і трохи
+   мерехтять. Селектор з .app-main сильніший за правила у файлах сторінок,
+   тому розмір і відступ задаються тут і не залежать від порядку підключення стилів */
+.app-main
+  :is(.catalog-title, .library-title, .recs-title, .profile-title, .game-form-title) {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2rem, 4.8vw, 3.1rem);
+  letter-spacing: -0.015em;
+  text-shadow: 0 0 2rem rgba(154, 140, 255, 0.35);
+}
+
+.app-main
+  :is(.catalog-title, .library-title, .recs-title, .profile-title, .game-form-title)::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.2em;
+  vertical-align: 0.5em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath transform='translate(10 18) scale(9)' fill='%239a8cff' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(22 7) scale(5)' fill='%23ff7eb8' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  animation: title-twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes title-twinkle {
+  from {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Розмиття фону під великими блоками. Розмивається те, що лежить за блоком
+   (зірки й туманність), тому напівпрозорий фон не заважає читати текст.
+   На картках ігор розмиття не вмикається: їх багато на сторінці,
+   і воно сповільнювало б слабші пристрої */
+.app-main
+  :is(
+    .filters,
+    .profile-card,
+    .game-form,
+    .reset-card,
+    .game-actions,
+    .catalog-message,
+    .library-message,
+    .recs-message,
+    .game-message,
+    .comments-message
+  ) {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Таблиця бібліотеки розмивається лише на комп'ютері: на телефоні вона стає
+   сіткою окремих карток без власного фону */
+@media (min-width: 1001px) {
+  .app-main .lib-list {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Плавна поява секції при прокручуванні */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Планшети і телефони: на високих вузьких екранах секції не розтягуються
+   на всю висоту, інакше між блоками виникають порожні провали */
+@media (max-width: 820px) {
+  .screen {
+    min-height: 0;
+    padding: 3rem 0;
+  }
+
+  .section-subtitle {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Телефони: шапка в один рядок нижча */
+@media (max-width: 640px) {
+  :root {
+    --navbar-height: 3.75rem;
+  }
+}
+
+/* Для тих, хто вимкнув анімації в системі */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

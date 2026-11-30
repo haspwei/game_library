@@ -1,0 +1,641 @@
+/* Нижня межа шапки це тонка лінія-градієнт, яка згасає до країв.
+   Вона малюється псевдоелементом, а не рамкою, бо рамка не вміє згасати */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.navbar::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(154, 140, 255, 0.5) 30%,
+    rgba(255, 126, 184, 0.4) 70%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Шапка займає всю ширину екрана, обмежується лише бічними відступами.
+   Елементи ніколи не переносяться на новий рядок: коли місця мало,
+   скорочується лише назва біля логотипа. Для вузьких екранів діє
+   мобільна шапка, тому на ширинах, де діє ця, місця вистачає */
+.navbar-inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  width: 100%;
+  min-height: var(--navbar-height);
+  padding: 0.5rem clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Посилання стоять в один ряд з проміжком, а від меню користувача їх відділяє додатковий відступ */
+.navbar-links {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1.75rem;
+  margin-right: 0.75rem;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-right: auto;
+  min-width: 0;
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Файл logo.svg задає лише форму іконки, а колір дає градієнт сайту:
+   маска пропускає градієнт тільки там, де в SVG є лінії.
+   При наведенні навколо значка з'являється м'яке світіння */
+.navbar-logo-icon {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  -webkit-mask: url('/images/logo.svg') center / contain no-repeat;
+  mask: url('/images/logo.svg') center / contain no-repeat;
+  transition: filter 0.3s;
+}
+
+.navbar-logo:hover .navbar-logo-icon {
+  filter: drop-shadow(0 0 0.5rem rgba(154, 140, 255, 0.7));
+}
+
+.navbar-logo-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Активний пункт позначений маленькою світною крапкою під текстом */
+.navbar-link {
+  position: relative;
+  padding: 0.4rem 0.15rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.navbar-link:hover,
+.navbar-link.active {
+  color: var(--text);
+}
+
+.navbar-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -0.15rem;
+  left: 50%;
+  width: 0.3rem;
+  height: 0.3rem;
+  margin-left: -0.15rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0.6rem var(--accent);
+}
+
+.navbar-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Меню користувача на ПК. Рамка малюється внутрішньою тінню, як у кнопок сайту */
+.user-menu {
+  position: relative;
+}
+
+.user-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 14rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.user-button:hover,
+.user-button[aria-expanded='true'] {
+  background-color: var(--hover);
+}
+
+.user-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Стрілка в кнопці показує, що вона відкриває меню, і розвертається, коли воно відкрите */
+.user-chevron {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+.user-button[aria-expanded='true'] .user-chevron {
+  transform: rotate(180deg);
+}
+
+/* Літера аватара лежить у власному span, який займає весь кружечок.
+   Flex із нульовим міжрядковим інтервалом і невеликим зсувом униз
+   компенсує те, що шрифт має більший відступ знизу, ніж зверху */
+.navbar-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  color: var(--accent-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.navbar-avatar > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+  padding-top: 0.08em;
+}
+
+.navbar-avatar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Випадне меню: суцільна картка. Ширина обмежена екраном, щоб меню ніколи
+   не виходило за його межі. Зверху аватар із кільцем і дані користувача,
+   нижче пункти з іконками в квадратних плашках */
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  z-index: 20;
+  width: min(18rem, calc(100vw - 2rem));
+  padding: 0.5rem;
+  border: 1px solid #2c2370;
+  border-radius: 1.2rem;
+  background: #130d38;
+  box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.55);
+  animation: dropdown-in 0.15s ease both;
+}
+
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.user-dropdown-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 0.6rem 0.8rem;
+}
+
+/* Кільце навколо аватара малюється тінню: перше кільце кольору меню
+   відсуває друге, акцентне */
+.user-dropdown-info .navbar-avatar {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.15rem;
+  box-shadow: 0 0 0 2px #130d38, 0 0 0 3.5px var(--accent);
+}
+
+.user-dropdown-text {
+  min-width: 0;
+}
+
+.user-info {
+  min-width: 0;
+}
+
+.user-info-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.user-info-email {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+/* Позначка ролі, показується лише адміністратору */
+.user-role {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: #2a2070;
+  color: #cfc8ff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.user-dropdown-divider {
+  height: 1px;
+  margin: 0 0.4rem 0.4rem;
+  background: #2c2370;
+}
+
+.user-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.93rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.user-dropdown-item:hover {
+  background: #1d1552;
+}
+
+.user-dropdown-tile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: #251c62;
+  color: var(--accent);
+  transition: background 0.2s, color 0.2s;
+}
+
+.user-dropdown-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* При наведенні плашка заливається градієнтом сайту, а для виходу рожевим */
+.user-dropdown-item:hover .user-dropdown-tile {
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  color: var(--accent-dark);
+}
+
+.user-dropdown-logout:hover {
+  color: #ff8fa3;
+}
+
+.user-dropdown-logout:hover .user-dropdown-tile {
+  background: #ff8fa3;
+}
+
+/* Іконки шапки телефона. На ПК прихований весь блок */
+.navbar-mobile {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-icon-button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.navbar-icon-button:hover {
+  border-color: var(--accent);
+  background-color: var(--hover);
+}
+
+/* Аватар заповнює кнопку повністю */
+.navbar-icon-button .navbar-avatar {
+  width: 100%;
+  height: 100%;
+}
+
+.navbar-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+/* Бічна панель телефона. Затемнення накриває весь екран, панель стоїть
+   справа на повну висоту. Ширина панелі задається в .drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(3, 2, 12, 0.6);
+  animation: drawer-fade 0.2s ease both;
+}
+
+/* Панель як матове скло: напівпрозорий темний фон з розмиттям того, що за нею */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  width: min(21rem, 90vw);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(18, 12, 52, 0.82);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow: -1rem 0 2.5rem rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+  animation: drawer-slide 0.25s ease both;
+}
+
+@keyframes drawer-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-slide {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Лівий відступ шапки дорівнює сумі відступів тіла панелі й пункту меню,
+   тому назва панелі стоїть над плашками іконок на одній вертикалі з ними */
+.drawer-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--navbar-height);
+  padding: 0.5rem 1rem 0.5rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Після назви стоїть маленька іскра, така сама, як у заголовках сторінок */
+.drawer-title {
+  color: var(--text);
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.drawer-title::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.2em;
+  vertical-align: 0.45em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath transform='translate(10 18) scale(9)' fill='%239a8cff' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(22 7) scale(5)' fill='%23ff7eb8' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.drawer-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.drawer-close:hover {
+  border-color: var(--accent);
+  background: var(--hover);
+}
+
+.drawer-close-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.drawer-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0.75rem 0.5rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+}
+
+/* Пункти меню: округлі плашки з іконкою зліва й стрілкою справа. Активний пункт
+   має рамку, заливку акцентного кольору, а його іконка стає градієнтною.
+   Стрілка малюється маскою, тому бере колір тексту */
+.drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.35rem;
+  padding: 0.55rem 0.75rem 0.55rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  font-weight: 500;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.drawer-link-tile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent);
+  transition: background 0.2s, color 0.2s;
+}
+
+.drawer-link-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.drawer-link-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.drawer-link::after {
+  content: '';
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5L10.5 8 6 12.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5L10.5 8 6 12.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.drawer-link:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text);
+}
+
+.drawer-link.active {
+  border-color: rgba(154, 140, 255, 0.55);
+  background: rgba(154, 140, 255, 0.2);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.drawer-link.active .drawer-link-tile {
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  color: var(--accent-dark);
+}
+
+.drawer-link.active::after {
+  opacity: 0.9;
+}
+
+.drawer-text {
+  margin-bottom: 1.25rem;
+  padding: 0 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.drawer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.drawer-button {
+  display: block;
+  width: 100%;
+}
+
+/* Картка користувача у верхній частині панелі акаунта */
+.drawer-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  margin-bottom: 1.25rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.drawer-user .navbar-avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.1rem;
+}
+
+/* Телефони й планшети: у шапці лишаються логотип, іконка акаунта й бургер.
+   Межа збігається з DESKTOP_QUERY у Navbar.jsx */
+@media (max-width: 960px) {
+  .navbar-inner {
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .navbar-links,
+  .navbar-actions {
+    display: none;
+  }
+
+  .navbar-mobile {
+    display: flex;
+  }
+
+  .navbar-logo {
+    gap: 0.45rem;
+    font-size: 1.1rem;
+  }
+
+  .navbar-logo-icon {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+}
+
+/* ПК: бічна панель не використовується */
+@media (min-width: 961px) {
+  .drawer,
+  .drawer-backdrop {
+    display: none;
+  }
+}
+
+/* Дуже вузькі телефони */
+@media (max-width: 380px) {
+  .navbar-logo {
+    font-size: 1rem;
+  }
+}

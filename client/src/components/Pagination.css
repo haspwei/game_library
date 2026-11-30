@@ -1,0 +1,70 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 2.25rem;
+}
+
+.pagination-button {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.pagination-button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--accent);
+}
+
+.pagination-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Поточна сторінка: градієнт покриває всю кнопку разом з рамкою.
+   Другий селектор зберігає вигляд при наведенні */
+.pagination .pagination-current,
+.pagination .pagination-current:hover:not(:disabled) {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--accent), var(--pink));
+  background-origin: border-box;
+  background-clip: border-box;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.pagination-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.pagination-gap {
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  color: var(--text-muted);
+}
+
+/* Вузькі телефони: кнопки менші, щоб ряд поміщався */
+@media (max-width: 380px) {
+  .pagination {
+    gap: 0.25rem;
+  }
+
+  .pagination-button {
+    min-width: 2.2rem;
+    height: 2.2rem;
+    padding: 0 0.4rem;
+  }
+}

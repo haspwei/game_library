@@ -1,0 +1,41 @@
+/* Область повідомлень завжди є на сторінці, але сама нічого не займає:
+   вона закріплена внизу екрана і не перехоплює кліки. z-index вищий
+   за вікна входу й редагування, щоб повідомлення було видно поверх них */
+.notice-area {
+  position: fixed;
+  right: 0;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  z-index: 110;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+.notice {
+  max-width: min(28rem, 100%);
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid rgba(154, 140, 255, 0.45);
+  border-radius: 1rem;
+  background: #120c34;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.5), 0 0 1.5rem var(--glow);
+  color: var(--text);
+  font-size: 0.93rem;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+  animation: notice-rise 0.25s ease both;
+}
+
+@keyframes notice-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

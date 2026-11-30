@@ -1,0 +1,93 @@
+.similar {
+  margin-top: 3.5rem;
+  min-width: 0;
+}
+
+.similar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.similar-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.similar-controls {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+}
+
+.similar-nav {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.similar-nav:hover {
+  border-color: var(--accent);
+  background: var(--hover);
+}
+
+.similar-nav-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Одна горизонтальна стрічка з прилипанням карток до початку. Верхній і нижній
+   відступи залишають місце для підйому картки при наведенні, інакше її краї
+   обрізались би межами прокручуваного блоку. Смуга прокрутки прихована,
+   гортати можна стрілками, пальцем і колесом миші з Shift */
+.similar-track {
+  display: flex;
+  gap: 1rem;
+  padding: 0.6rem 0 0.8rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+}
+
+.similar-track::-webkit-scrollbar {
+  display: none;
+}
+
+.similar-track > .game-card {
+  flex: 0 0 11rem;
+  scroll-snap-align: start;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (max-width: 560px) {
+  .similar {
+    margin-top: 2.5rem;
+  }
+
+  .similar-track {
+    gap: 0.75rem;
+  }
+
+  .similar-track > .game-card {
+    flex-basis: 9rem;
+  }
+
+  .similar-nav {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}

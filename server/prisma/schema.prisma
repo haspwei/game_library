@@ -1,0 +1,177 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Ролі користувачів
+enum Role {
+  USER
+  ADMIN
+}
+
+// Статуси гри в особистій бібліотеці
+enum GameStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+}
+
+// Користувачі: дані облікового запису, роль, захист від підбору паролю
+model User {
+  id                  Int                  @id @default(autoincrement())
+  username            String               @unique // зберігається малими літерами
+  email               String               @unique // зберігається малими літерами
+  passwordHash        String // пароль зберігається лише в хешованому вигляді
+  passwordChangedAt   DateTime? // час останньої зміни пароля: токени, видані раніше, недійсні
+  avatarUrl           String?
+  role                Role                 @default(USER)
+  failedLoginAttempts Int                  @default(0) // лічильник невдалих спроб входу
+  lockedUntil         DateTime? // до якого часу вхід заблоковано (15 хв)
+  createdAt           DateTime             @default(now())
+  libraryEntries      LibraryEntry[]
+  tags                Tag[]
+  ratings             Rating[]
+  comments            Comment[]
+  resetTokens         PasswordResetToken[]
+}
+
+// Одноразові посилання для відновлення паролю
+model PasswordResetToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  tokenHash String    @unique // зберігаємо хеш, а не саме посилання
+  expiresAt DateTime
+  usedAt    DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Ігри каталогу: із зовнішнього сервісу даних про ігри або додані адміністратором вручну
+model Game {
+  id                  Int            @id @default(autoincrement())
+  externalId          Int?           @unique // номер гри у зовнішньому сервісі, у ручних ігор порожній
+  title               String
+  description         String?
+  coverUrl            String? // посилання на обкладинку
+  releaseDate         DateTime?
+  developer           String? // їх може бути кілька, зберігаємо через кому
+  publisher           String?
+  playtime            Int? // середній час проходження, хвилин, порожній, якщо даних немає
+  externalRating      Float? // рейтинг із зовнішнього сервісу, порожній, якщо оцінок там немає
+  externalRatingCount Int            @default(0) // кількість оцінок у зовнішньому сервісі, ознака популярності гри
+  rating              Float? // підсумковий рейтинг для сайту, рахується з externalRating та оцінок користувачів
+  isManuallyEdited    Boolean        @default(false) // true, якщо гру змінив адміністратор: синхронізація не перезаписує її поля
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  genres              Genre[]
+  platforms           Platform[]
+  screenshots         Screenshot[]
+  libraryEntries      LibraryEntry[]
+  ratings             Rating[]
+  comments            Comment[]
+
+  @@index([title])
+  @@index([rating])
+  @@index([releaseDate])
+  @@index([externalRatingCount]) // сортування за популярністю
+}
+
+// Ігри із зовнішнього сервісу, які адміністратор видалив: синхронізація більше не додає їх повторно
+model ExcludedExternalGame {
+  externalId Int      @id
+  createdAt  DateTime @default(now())
+}
+
+// Жанри
+model Genre {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  games Game[]
+}
+
+// Платформи
+model Platform {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  games Game[]
+}
+
+// Скріншоти гри
+model Screenshot {
+  id     Int    @id @default(autoincrement())
+  gameId Int
+  url    String
+  game   Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([gameId])
+}
+
+// Особиста бібліотека: яка гра у якого користувача і з яким статусом
+model LibraryEntry {
+  id      Int        @id @default(autoincrement())
+  userId  Int
+  gameId  Int
+  status  GameStatus @default(PLANNED)
+  addedAt DateTime   @default(now())
+  user    User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game    Game       @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  tags    Tag[]
+
+  @@unique([userId, gameId]) // одна гра в бібліотеці користувача лише раз
+  @@index([gameId])
+}
+
+// Власні теги користувача
+model Tag {
+  id      Int            @id @default(autoincrement())
+  userId  Int
+  name    String
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  entries LibraryEntry[]
+
+  @@unique([userId, name])
+}
+
+// Оцінки ігор: одна оцінка від користувача на гру
+model Rating {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  gameId    Int
+  value     Int // оцінка в половинках балу: 7.5 зберігається як 15
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameId])
+  @@index([gameId])
+}
+
+// Коментарі до ігор. Індекс відповідає запиту сторінки гри: коментарі однієї гри від нових до старих
+model Comment {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  gameId    Int
+  text      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, id])
+  @@index([userId])
+}
+
+// Стан синхронізації із зовнішнім сервісом (завжди один рядок): під час оновлення ручне редагування заблоковане.
+// lastSuccessAt це час початку останнього повністю успішного запуску, від нього відраховуються зміни в наступному
+model SyncState {
+  id            Int       @id @default(1)
+  isRunning     Boolean   @default(false)
+  startedAt     DateTime?
+  finishedAt    DateTime?
+  lastSuccessAt DateTime?
+}

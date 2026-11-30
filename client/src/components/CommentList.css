@@ -1,0 +1,223 @@
+.comments-count {
+  margin-left: 0.6rem;
+  color: var(--text-muted);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.comments-form {
+  margin-bottom: 1.5rem;
+}
+
+.comments-form .comments-input {
+  display: block;
+  min-height: 5.5rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.comments-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-top: 0.6rem;
+}
+
+.comments-counter {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.comments-counter-full {
+  color: #ffb454;
+}
+
+.comments-error {
+  margin-top: 0.5rem;
+  color: #ff8fa3;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.comments-form .button:disabled,
+.comments-form .button:disabled:hover {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.comments-login {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.25rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--card);
+}
+
+.comments-login-text {
+  flex: 1 1 14rem;
+  min-width: 0;
+  color: var(--text-muted);
+}
+
+.comments-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--card);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--card);
+}
+
+.comment-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  color: var(--accent-dark);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.comment-avatar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comment-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.comment-author {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.comment-date {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+/* Переноси рядків із тексту коментаря зберігаються */
+.comment-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comment-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.comment-actions .button {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.comment-actions .button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.comment-confirm {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.comment-delete {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.comment-delete:hover {
+  border-color: #ff8fa3;
+  color: #ff8fa3;
+}
+
+.comment-delete-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.comments-more {
+  margin-top: 1.1rem;
+  text-align: center;
+}
+
+.comments-more .button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* Телефони: кнопка видалення і запит підтвердження стоять в одному місці під текстом,
+   вирівняні по тексту коментаря, тому при натисканні нічого не переміщується */
+@media (max-width: 560px) {
+  .comment {
+    flex-wrap: wrap;
+    padding: 0.9rem;
+  }
+
+  .comment-body {
+    flex-basis: calc(100% - 3.4rem);
+  }
+
+  .comment-actions {
+    margin-left: 3.4rem;
+  }
+}

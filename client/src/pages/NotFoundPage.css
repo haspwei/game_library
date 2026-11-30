@@ -1,0 +1,26 @@
+/* Усе по центру. Клас .screen вже задає колонку з вмістом посередині по вертикалі */
+.notfound {
+  align-items: center;
+  text-align: center;
+}
+
+.notfound-code {
+  color: var(--accent);
+  font-family: var(--font-title);
+  font-size: clamp(4rem, 14vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 2rem var(--glow), 0 0 5rem rgba(154, 140, 255, 0.25);
+}
+
+.notfound-title {
+  margin: 0.6rem 0 0.5rem;
+  font-family: var(--font-title);
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  line-height: 1.2;
+}
+
+.notfound-text {
+  margin-bottom: 1.75rem;
+  color: var(--text-muted);
+}

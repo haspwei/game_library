@@ -1,0 +1,178 @@
+/* Рядок статусу бібліотеки на сторінці гри. Без рамки, лише елементи в ряд */
+.library-state-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  min-height: 2.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.library-note {
+  color: var(--text-muted);
+}
+
+/* Подвійний клас потрібен, бо index.css підключається останнім
+   і інакше його display: inline-block перебив би flex */
+.button.library-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.library-add-icon {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* Статус у кольорі: r, g, b задаються за значенням data-status */
+.library-status {
+  --status-rgb: 242, 239, 255;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(var(--status-rgb), 0.14);
+  color: rgb(var(--status-rgb));
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.library-status::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: rgb(var(--status-rgb));
+}
+
+.library-status[data-status='PLANNED'] {
+  --status-rgb: 47, 184, 216;
+}
+
+.library-status[data-status='IN_PROGRESS'] {
+  --status-rgb: 255, 180, 84;
+}
+
+.library-status[data-status='COMPLETED'] {
+  --status-rgb: 94, 224, 160;
+}
+
+.library-tag {
+  max-width: 100%;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(154, 140, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(154, 140, 255, 0.12);
+  color: #cfc8ff;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.library-tag::before {
+  content: '#';
+  margin-right: 0.15rem;
+  opacity: 0.6;
+}
+
+.library-edit {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.library-edit:hover {
+  border-color: var(--accent);
+  background: var(--hover);
+  color: var(--text);
+}
+
+.library-edit-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+/* Поля вікна додавання й зміни запису */
+.library-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.library-field {
+  min-width: 0;
+}
+
+.library-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.library-error {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #ff8fa3;
+  border-radius: 0.8rem;
+  background: rgba(255, 143, 163, 0.1);
+  color: #ff8fa3;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.library-modal-actions {
+  align-items: center;
+}
+
+.library-modal-remove {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.library-confirm {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.library-remove-link {
+  padding: 0.3rem 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.library-remove-link:hover:not(:disabled) {
+  color: #ff8fa3;
+}
+
+.library-remove-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tag-modal-actions.library-modal-actions .button {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.92rem;
+}

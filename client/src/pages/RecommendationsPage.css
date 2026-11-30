@@ -1,0 +1,120 @@
+.recs {
+  padding: 2.5rem 0 4rem;
+}
+
+/* Така сама колонка, як у каталозі й бібліотеці. Селектор з .recs сильніший за .container */
+.recs .container {
+  max-width: 88rem;
+}
+
+.recs-title {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-title);
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.recs-subtitle {
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+}
+
+/* Відступ між рядами задає сам елемент (.recs-item і заглушка), бо вкладена сітка
+   нижче ділить ряди з батьківською, а проміжок між рядами в ній має бути нульовий */
+.recs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  column-gap: 1rem;
+  row-gap: 0;
+}
+
+.recs-grid > .game-card {
+  margin-bottom: 1.25rem;
+}
+
+/* Без підтримки subgrid картка й підпис просто йдуть одне за одним у колонці */
+.recs-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  margin-bottom: 1.25rem;
+}
+
+.recs-item .game-card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Кожен елемент займає два ряди батьківської сітки: перший для картки, другий для підпису.
+   Тому всі картки одного ряду мають однакову висоту, а підписи починаються на одному рівні */
+@supports (grid-template-rows: subgrid) {
+  .recs-item {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0.6rem;
+  }
+}
+
+.recs-reason {
+  padding: 0 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.recs-reason-main {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.recs-reason-extra {
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.recs-reason-link {
+  color: var(--accent);
+}
+
+.recs-reason-link:hover {
+  text-decoration: underline;
+}
+
+.recs-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--card);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .recs {
+    padding: 1.75rem 0 3rem;
+  }
+}
+
+/* Телефони: картки у дві колонки, як у каталозі */
+@media (max-width: 560px) {
+  .recs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+  }
+
+  .recs-grid > .game-card,
+  .recs-item {
+    margin-bottom: 1rem;
+  }
+
+  .recs-reason {
+    padding: 0 0.25rem;
+    font-size: 0.8rem;
+  }
+}

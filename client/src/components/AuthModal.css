@@ -1,0 +1,283 @@
+/* Затемнення на весь екран. Вікно стоїть по центру, а якщо воно вище за екран,
+   затемнення прокручується і верх вікна лишається доступним */
+.auth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgba(3, 2, 12, 0.78);
+  animation: auth-fade 0.2s ease both;
+}
+
+.auth-dialog {
+  --field-error: #ff8fa3;
+  width: 100%;
+  max-width: 26rem;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.3rem;
+  background: #120c34;
+  box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+  animation: auth-rise 0.25s ease both;
+}
+
+@keyframes auth-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Вкладки й кнопка закриття в одному ряду */
+.auth-tabs {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 1rem 0.5rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.auth-tab:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.auth-dialog .auth-tab-active {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Заголовок замість вкладок на екрані відновлення пароля */
+.auth-title {
+  flex: 1;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.auth-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3.5rem;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.auth-close:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.auth-close-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.auth-body {
+  padding: 1.5rem 1.5rem 1.75rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.auth-field {
+  min-width: 0;
+}
+
+.auth-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.auth-input-wrap {
+  position: relative;
+}
+
+.auth-input-wrap .input {
+  padding: 0.75rem 0.95rem;
+}
+
+/* Праворуч у полі пароля лишається місце для кнопки показу */
+.auth-input-wrap .auth-input-password {
+  padding-right: 2.9rem;
+}
+
+.auth-dialog .auth-input-invalid,
+.auth-dialog .auth-input-invalid:hover,
+.auth-dialog .auth-input-invalid:focus-visible {
+  border-color: var(--field-error);
+}
+
+.auth-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.auth-toggle:hover {
+  color: var(--text);
+}
+
+.auth-toggle-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.auth-hint,
+.auth-error {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.auth-hint {
+  color: var(--text-muted);
+}
+
+.auth-error {
+  color: var(--field-error);
+}
+
+/* Пояснення над полями форми */
+.auth-text {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* Помилка всієї форми, наприклад невірний пароль або блокування входу */
+.auth-form-error {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--field-error);
+  border-radius: 0.8rem;
+  background: rgba(255, 143, 163, 0.1);
+  color: var(--field-error);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+/* Повідомлення про успіх, наприклад про надісланий лист */
+.auth-success {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(94, 224, 160, 0.6);
+  border-radius: 0.8rem;
+  background: rgba(94, 224, 160, 0.1);
+  color: #5ee0a0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+/* Кнопка у вигляді посилання */
+.auth-link {
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+/* Посилання "Forgot password?" стоїть праворуч під полем пароля,
+   від'ємний відступ наближає його до поля, а не до кнопки входу */
+.auth-forgot {
+  margin-top: -0.5rem;
+  text-align: right;
+}
+
+.auth-back {
+  align-self: center;
+}
+
+.auth-dialog .auth-submit {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.85rem 1.25rem;
+}
+
+/* Неактивна кнопка: той самий градієнт, але напівпрозорий і без реакції
+   на наведення курсора */
+.auth-dialog .auth-submit:disabled,
+.auth-dialog .auth-submit:disabled:hover {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 0.5rem 1.9rem var(--glow);
+}
+
+.auth-dialog .auth-submit:disabled::before {
+  opacity: 0;
+}
+
+@media (max-width: 560px) {
+  .auth-backdrop {
+    padding: 0.75rem;
+  }
+
+  .auth-body {
+    padding: 1.25rem 1.1rem 1.5rem;
+  }
+}

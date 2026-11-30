@@ -1,0 +1,216 @@
+/* Картка складається з колонки: обкладинка, назва, нижній рядок.
+   У сітці картки одного ряду мають однакову висоту, а нижній рядок
+   притиснутий до низу, тому жанр, рік і оцінка стоять на одному рівні
+   незалежно від кількості рядків у назві */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--card);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.game-card:hover {
+  transform: translateY(-0.4rem);
+  border-color: var(--accent);
+}
+
+/* Обкладинки IGDB мають пропорції 3 до 4. Градієнт видно, поки фото
+   вантажиться або якщо його немає */
+.game-card-cover {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 0.8rem;
+  background: linear-gradient(160deg, var(--moon-dark), var(--nebula-pink));
+}
+
+.game-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Блиск, який пробігає по обкладинці при наведенні */
+.game-card-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.3) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s;
+}
+
+.game-card:hover .game-card-cover::after {
+  transform: translateX(120%);
+}
+
+/* Довга назва обрізається на третьому рядку, повна видна у підказці */
+.game-card-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin: 0.8rem 0.4rem 0.3rem;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+/* Верхній відступ auto забирає весь вільний простір картки і притискає рядок донизу.
+   Оцінка завжди стоїть справа внизу в тому ж рядку, а довгий жанр переноситься
+   в межах свого місця і не виштовхує оцінку на новий рядок */
+.game-card-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: auto 0.4rem 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.game-card-meta span {
+  min-width: 0;
+}
+
+.game-card-rating {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--pink);
+  font-weight: 700;
+}
+
+/* Кнопка додавання і позначка лежать у правому верхньому куті обкладинки.
+   z-index потрібен, щоб блиск при наведенні не перекривав кнопку */
+.game-card-add,
+.game-card-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.game-card-add {
+  border: 1px solid var(--line);
+  background: rgba(5, 3, 20, 0.7);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.game-card-add:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: rgba(5, 3, 20, 0.9);
+}
+
+.game-card-add:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.game-card-badge {
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  color: var(--accent-dark);
+}
+
+.game-card-add-icon,
+.game-card-badge-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+/* Заглушка */
+.game-card-skeleton {
+  pointer-events: none;
+}
+
+.game-card-skeleton:hover {
+  transform: none;
+  border-color: var(--line);
+}
+
+.game-card-skeleton .game-card-cover {
+  background: var(--skeleton);
+  animation: skeleton-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.game-card-skeleton .game-card-cover::after {
+  display: none;
+}
+
+.skeleton-line {
+  height: 1rem;
+  margin: 0.8rem 0.4rem 0;
+  border-radius: 0.4rem;
+  background: var(--skeleton);
+  animation: skeleton-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.skeleton-line-title {
+  width: 70%;
+}
+
+.skeleton-line-meta {
+  width: 40%;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes skeleton-pulse {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Телефони: картки стоять у дві колонки, тому всередині все компактніше */
+@media (max-width: 560px) {
+  .game-card {
+    padding: 0.5rem;
+    border-radius: 1rem;
+  }
+
+  .game-card-cover {
+    border-radius: 0.65rem;
+  }
+
+  .game-card-title {
+    margin: 0.6rem 0.25rem 0.25rem;
+    font-size: 0.95rem;
+  }
+
+  .game-card-meta {
+    margin: auto 0.25rem 0.3rem;
+    font-size: 0.8rem;
+  }
+
+  .game-card-add,
+  .game-card-badge {
+    top: 0.35rem;
+    right: 0.35rem;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .skeleton-line {
+    margin-left: 0.25rem;
+    margin-right: 0.25rem;
+  }
+}

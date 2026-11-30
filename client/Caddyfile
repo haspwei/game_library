@@ -1,0 +1,34 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	# HSTS змушує браузер завжди використовувати HTTPS
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	# API та завантажені файли йдуть на сервер, решта віддається як застосунок
+	@backend path /api/* /uploads/*
+	handle @backend {
+		reverse_proxy server:3000
+	}
+
+	handle {
+		root * /srv
+
+		# Обкладинки можуть мати довільне https-посилання, тому img-src дозволяє https:
+		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		header X-Content-Type-Options "nosniff"
+		header X-Frame-Options "DENY"
+		header Referrer-Policy "no-referrer"
+		header Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+		# Файли збірки мають хеш в імені, решта завжди перевіряється заново
+		header Cache-Control "no-cache"
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+
+		# Будь-яка адреса маршрутів застосунку (наприклад /reset-password) віддає index.html
+		try_files {path} /index.html
+		file_server
+	}
+}

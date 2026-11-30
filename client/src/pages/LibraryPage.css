@@ -1,0 +1,674 @@
+.library {
+  padding: 2.5rem 0 4rem;
+}
+
+/* Така сама колонка, як у каталозі, щоб сторінка вирівнювалась із шапкою.
+   Селектор з .library сильніший за .container */
+.library .container {
+  max-width: 88rem;
+}
+
+.library-title {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-title);
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.library-subtitle {
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+}
+
+.library-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--card);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Кольори статусів задаються змінною --status-rgb (r, g, b), з якої роблять
+   і суцільний колір, і прозорий фон. Без статусу діє запасний колір у var() */
+.library [data-status='PLANNED'] {
+  --status-rgb: 47, 184, 216;
+}
+
+.library [data-status='IN_PROGRESS'] {
+  --status-rgb: 255, 180, 84;
+}
+
+.library [data-status='COMPLETED'] {
+  --status-rgb: 94, 224, 160;
+}
+
+/* Верхня панель: пошук із сортуванням і два підписані ряди фільтрів */
+.library-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.library-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.library-toolbar .input {
+  height: 2.75rem;
+}
+
+.library-search {
+  position: relative;
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.library-search .input {
+  padding-left: 2.6rem;
+}
+
+.library-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.9rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.library-toolbar .library-sort {
+  flex: 0 1 15rem;
+  width: auto;
+}
+
+.library-row-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.library-filters-label {
+  flex-shrink: 0;
+  width: 3.5rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Статуси: вкладки з кольоровою крапкою, вибрана підкреслена своїм кольором */
+.status-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+  min-width: 0;
+}
+
+.status-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.status-tab[data-status]::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: rgb(var(--status-rgb));
+}
+
+.status-tab:hover {
+  color: var(--text);
+}
+
+.library .status-tab-active,
+.library .status-tab-active:hover {
+  border-bottom-color: rgb(var(--status-rgb, 242, 239, 255));
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Теги: пігулки з решіткою, форма й колір відрізняються від статусів */
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.tag-filter {
+  max-width: 100%;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid rgba(154, 140, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(154, 140, 255, 0.08);
+  color: #cfc8ff;
+  font: inherit;
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.tag-filter::before {
+  content: '#';
+  margin-right: 0.15rem;
+  opacity: 0.6;
+}
+
+.tag-filter:hover {
+  border-color: var(--accent);
+}
+
+/* Градієнт малюється на всій кнопці разом з рамкою. Без border-box він починається
+   від внутрішнього краю рамки і повторюється під прозорою рамкою, через що
+   по краях видно шматки кольору з іншого кінця градієнта */
+.library .tag-filter-active,
+.library .tag-filter-active:hover {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--accent), var(--pink));
+  background-origin: border-box;
+  background-clip: border-box;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.library-link {
+  padding: 0.3rem 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.library-link:hover {
+  text-decoration: underline;
+}
+
+.library-clear {
+  align-self: flex-start;
+  padding-left: 0;
+}
+
+/* Тег у таблиці та в керуванні тегами */
+.lib-tag {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid rgba(154, 140, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(154, 140, 255, 0.12);
+  color: #cfc8ff;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Спільні кнопки-іконки таблиці та керування тегами */
+.lib-icon-button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.lib-icon-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--hover);
+  color: var(--text);
+}
+
+.lib-icon-button-danger:hover:not(:disabled) {
+  border-color: #ff8fa3;
+  color: #ff8fa3;
+}
+
+.lib-icon-button-accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lib-icon-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lib-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.tag-manager .button,
+.lib-list .button {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.88rem;
+}
+
+.tag-manager .button:disabled,
+.lib-list .button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Керування тегами: сітка карток, картка з перейменуванням займає весь ряд */
+.tag-manager {
+  margin-bottom: 1.5rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid rgba(154, 140, 255, 0.3);
+  border-radius: 1.2rem;
+  background: rgba(154, 140, 255, 0.07);
+}
+
+.tag-manager-hint {
+  margin-bottom: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.tag-manager-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.55rem 0.7rem 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--card);
+}
+
+.tag-card-wide {
+  grid-column: 1 / -1;
+}
+
+.tag-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.tag-card-count {
+  padding-left: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.tag-card-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tag-card-confirm {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.tag-card-form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.tag-card-form .input {
+  flex: 1 1 10rem;
+  width: auto;
+}
+
+.tag-card-error {
+  flex: 1 1 100%;
+  color: #ff8fa3;
+  font-size: 0.85rem;
+}
+
+/* Таблиця бібліотеки: гра, статус, теги, рейтинг гри, моя оцінка, дії.
+   Однакова сітка в заголовку й рядках тримає колонки рівно */
+.lib-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--card);
+  list-style: none;
+}
+
+.lib-head,
+.lib-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) 11.5rem minmax(0, 2.5fr) 5.5rem 6.5rem 6rem;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 1.5rem;
+}
+
+.lib-head {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lib-row {
+  transition: background-color 0.2s;
+}
+
+.lib-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.lib-row + .lib-row {
+  border-top: 1px solid var(--line);
+}
+
+.lib-game {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.lib-cover {
+  position: relative;
+  flex-shrink: 0;
+  width: 3.5rem;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: linear-gradient(160deg, var(--moon-dark), var(--nebula-pink));
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.35);
+}
+
+.lib-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lib-game-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.lib-game-title {
+  overflow-wrap: anywhere;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  line-height: 1.25;
+  transition: color 0.2s;
+}
+
+.lib-game:hover .lib-game-title {
+  color: var(--accent);
+}
+
+.lib-game-meta {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.lib-cell {
+  min-width: 0;
+}
+
+/* Список статусу забарвлений у колір вибраного статусу */
+.lib-status .input {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-color: rgba(var(--status-rgb, 242, 239, 255), 0.55);
+  background-color: rgba(var(--status-rgb, 242, 239, 255), 0.14);
+  color: rgb(var(--status-rgb, 242, 239, 255));
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.lib-status .input:hover:not(:disabled) {
+  border-color: rgb(var(--status-rgb, 242, 239, 255));
+}
+
+.lib-status .input:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.lib-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lib-muted {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.lib-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 126, 184, 0.14);
+  color: var(--pink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.lib-rating-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: var(--pink);
+}
+
+/* Моя оцінка відрізняється від загального рейтингу гри кольором */
+.lib-rating-pill-mine {
+  background: rgba(154, 140, 255, 0.16);
+  color: #cfc8ff;
+}
+
+.lib-rating-pill-mine .lib-rating-icon {
+  fill: var(--accent);
+}
+
+.lib-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.lib-confirm {
+  width: 100%;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+/* Планшети і телефони: таблиця стає сіткою карток. Обкладинка, назва, теги
+   й дії стоять по центру, список статусу вужчий за картку і стоїть по центру,
+   а текст усередині нього вирівняний так само, як на комп'ютері */
+@media (max-width: 1000px) {
+  .library {
+    padding: 1.75rem 0 3rem;
+  }
+
+  .lib-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .lib-head {
+    display: none;
+  }
+
+  .lib-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 1.3rem;
+    background: var(--card);
+    text-align: center;
+  }
+
+  .lib-game {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .lib-cover {
+    width: min(11rem, 62%);
+    border-radius: 0.9rem;
+  }
+
+  .lib-game-info {
+    align-items: center;
+  }
+
+  .lib-game-title {
+    font-size: 1.25rem;
+  }
+
+  .lib-game-meta {
+    font-size: 0.95rem;
+  }
+
+  .lib-cell::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .lib-status .input {
+    display: block;
+    max-width: 14rem;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .lib-tags {
+    display: block;
+  }
+
+  .lib-tags .lib-tag {
+    margin: 0 0.2rem 0.4rem;
+    font-size: 0.88rem;
+  }
+
+  .lib-actions {
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .lib-actions .lib-icon-button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .lib-actions .lib-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .lib-confirm {
+    width: auto;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 700px) {
+  .library-row-filter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .library-filters-label {
+    width: auto;
+  }
+
+  .status-tab {
+    padding: 0.5rem 0.1rem;
+  }
+
+  .tag-filter {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.92rem;
+  }
+
+  .lib-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .library-toolbar .library-sort {
+    flex: 1 1 100%;
+  }
+}

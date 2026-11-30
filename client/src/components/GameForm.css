@@ -1,0 +1,121 @@
+/* Колір помилок поля задається тут, бо в AuthModal.css він визначений лише
+   всередині вікна входу */
+.game-form {
+  --field-error: #ff8fa3;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--card);
+}
+
+.game-form .auth-input-invalid,
+.game-form .auth-input-invalid:hover,
+.game-form .auth-input-invalid:focus-visible {
+  border-color: var(--field-error);
+}
+
+.game-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.game-form .game-form-textarea {
+  display: block;
+  min-height: 9rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.game-form .game-form-textarea-invalid,
+.game-form .game-form-textarea-invalid:hover,
+.game-form .game-form-textarea-invalid:focus-visible {
+  border-color: var(--field-error);
+}
+
+/* Помилка всієї форми над кнопками: помітніша за звичайний текст помилки,
+   щоб її не пропустили після натискання кнопки збереження */
+.game-form .game-form-alert {
+  padding: 0.9rem 1.1rem;
+  border-width: 2px;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.game-form-cover {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.game-form-cover-preview {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 7.5rem;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: linear-gradient(160deg, var(--moon-dark), var(--nebula-pink));
+}
+
+.game-form-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game-form-cover-empty {
+  padding: 0.5rem;
+  color: var(--text);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.game-form-cover-body {
+  min-width: 0;
+}
+
+.game-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.game-form-cover-body .auth-hint,
+.game-form-cover-body .auth-error {
+  margin-top: 0.6rem;
+}
+
+.game-form .button:disabled,
+.game-form .button:disabled:hover {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.game-form .button-primary:disabled:hover {
+  box-shadow: 0 0.5rem 1.9rem var(--glow);
+}
+
+.game-form .button-primary:disabled:hover::before {
+  opacity: 0;
+}
+
+@media (max-width: 560px) {
+  .game-form {
+    padding: 1.15rem;
+  }
+
+  .game-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-form-cover {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

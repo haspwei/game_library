@@ -1,0 +1,151 @@
+.rating-box {
+  --star-size: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  min-height: 2.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.rating-title {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rating-note {
+  color: var(--text-muted);
+}
+
+/* Десять колонок: на комп'ютері фіксованого розміру, на телефоні рівномірно
+   розтягнуті на всю ширину */
+.rating-stars {
+  display: grid;
+  grid-template-columns: repeat(10, var(--star-size));
+}
+
+.rating-star {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+
+/* Глобальне правило svg { max-width: 100% } тут не потрібне,
+   іконки завжди займають усю зірку */
+.rating-star-base,
+.rating-star-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.rating-star-base {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+/* Заповнена частина зірки: суцільна зірка обрізається справа за clip-path,
+   тому розмір іконки не залежить від ступеня заповнення */
+.rating-star-fill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rating-star-icon {
+  fill: var(--pink);
+  color: var(--pink);
+}
+
+/* Дві невидимі кнопки покривають ліву й праву половини зірки */
+.rating-hit {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rating-hit-left {
+  left: 0;
+}
+
+.rating-hit-right {
+  right: 0;
+}
+
+.rating-hit:disabled {
+  cursor: wait;
+}
+
+.rating-hit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* На комп'ютері блок підпису й кнопки не створює власного рядка,
+   його вміст стоїть у загальному ряду */
+.rating-footer {
+  display: contents;
+}
+
+.rating-value {
+  min-width: 4.5rem;
+  color: var(--pink);
+  font-weight: 700;
+}
+
+.rating-clear {
+  padding: 0.3rem 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.rating-clear:hover:not(:disabled) {
+  color: #ff8fa3;
+}
+
+.rating-clear:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Телефони: підпис окремим рядком, зірки на всю ширину, під ними
+   число ліворуч і кнопка прибирання праворуч */
+@media (max-width: 560px) {
+  .rating-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .rating-stars {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    width: 100%;
+    max-width: 24rem;
+  }
+
+  .rating-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 24rem;
+  }
+
+  .rating-clear {
+    padding: 0.5rem 0.2rem;
+  }
+}
