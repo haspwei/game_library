@@ -108,7 +108,7 @@
 
 .game-card-add {
   border: 1px solid var(--line);
-  background: rgba(5, 3, 20, 0.7);
+  background: rgba(17, 10, 16, 0.75);
   color: var(--text);
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s;
@@ -116,7 +116,7 @@
 
 .game-card-add:hover:not(:disabled) {
   border-color: var(--accent);
-  background: rgba(5, 3, 20, 0.9);
+  background: rgba(17, 10, 16, 0.92);
 }
 
 .game-card-add:disabled {
@@ -125,7 +125,7 @@
 }
 
 .game-card-badge {
-  background: linear-gradient(135deg, var(--accent), var(--pink));
+  background: var(--accent);
   color: var(--accent-dark);
 }
 

@@ -47,7 +47,7 @@
   --status-rgb: 94, 224, 160;
 }
 
-/* Верхня панель: пошук із сортуванням і два підписані ряди фільтрів */
+/* Верхня панель: пошук із сортуванням, вкладки статусів і теги */
 .library-controls {
   display: flex;
   flex-direction: column;
@@ -91,66 +91,50 @@
   width: auto;
 }
 
-.library-row-filter {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem 1rem;
-}
-
-.library-filters-label {
-  flex-shrink: 0;
-  width: 3.5rem;
-  color: var(--text-muted);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* Статуси: вкладки з кольоровою крапкою, вибрана підкреслена своїм кольором */
+/* Статуси: рядок текстових вкладок. Вибрана вкладка світла й підкреслена
+   кольором свого статусу, число поруч приглушене. Коли місця мало,
+   вкладки переносяться на новий рядок */
 .status-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.4rem;
+  gap: 0.25rem 1.6rem;
   min-width: 0;
 }
 
 .status-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.1rem;
+  padding: 0.35rem 0;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s;
-}
-
-.status-tab[data-status]::before {
-  content: '';
-  flex-shrink: 0;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: rgb(var(--status-rgb));
 }
 
 .status-tab:hover {
   color: var(--text);
 }
 
+.status-tab-count {
+  margin-left: 0.4rem;
+  font-size: 0.85em;
+  opacity: 0.6;
+}
+
 .library .status-tab-active,
 .library .status-tab-active:hover {
-  border-bottom-color: rgb(var(--status-rgb, 242, 239, 255));
+  border-bottom-color: rgb(var(--status-rgb, 249, 233, 242));
   color: var(--text);
   font-weight: 700;
 }
 
-/* Теги: пігулки з решіткою, форма й колір відрізняються від статусів */
+.library .status-tab-active .status-tab-count {
+  opacity: 0.8;
+}
+
+/* Теги: пігулки, форма й колір відрізняються від вкладок статусів */
 .tag-filters {
   display: flex;
   flex-wrap: wrap;
@@ -162,10 +146,10 @@
 .tag-filter {
   max-width: 100%;
   padding: 0.25rem 0.8rem;
-  border: 1px solid rgba(154, 140, 255, 0.4);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
   border-radius: 999px;
-  background: rgba(154, 140, 255, 0.08);
-  color: #cfc8ff;
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--tag-text);
   font: inherit;
   font-size: 0.86rem;
   overflow-wrap: anywhere;
@@ -173,9 +157,8 @@
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.tag-filter::before {
-  content: '#';
-  margin-right: 0.15rem;
+.tag-filter-count {
+  margin-left: 0.4rem;
   opacity: 0.6;
 }
 
@@ -183,15 +166,10 @@
   border-color: var(--accent);
 }
 
-/* Градієнт малюється на всій кнопці разом з рамкою. Без border-box він починається
-   від внутрішнього краю рамки і повторюється під прозорою рамкою, через що
-   по краях видно шматки кольору з іншого кінця градієнта */
 .library .tag-filter-active,
 .library .tag-filter-active:hover {
   border-color: transparent;
-  background: linear-gradient(120deg, var(--accent), var(--pink));
-  background-origin: border-box;
-  background-clip: border-box;
+  background: var(--accent);
   color: var(--accent-dark);
   font-weight: 700;
 }
@@ -220,10 +198,10 @@
   display: inline-flex;
   max-width: 100%;
   padding: 0.2rem 0.7rem;
-  border: 1px solid rgba(154, 140, 255, 0.4);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
   border-radius: 999px;
-  background: rgba(154, 140, 255, 0.12);
-  color: #cfc8ff;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--tag-text);
   font-size: 0.82rem;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -287,9 +265,9 @@
 .tag-manager {
   margin-bottom: 1.5rem;
   padding: 1.1rem 1.25rem 1.25rem;
-  border: 1px solid rgba(154, 140, 255, 0.3);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: 1.2rem;
-  background: rgba(154, 140, 255, 0.07);
+  background: rgba(var(--accent-rgb), 0.07);
 }
 
 .tag-manager-hint {
@@ -470,15 +448,15 @@
 .lib-status .input {
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
-  border-color: rgba(var(--status-rgb, 242, 239, 255), 0.55);
-  background-color: rgba(var(--status-rgb, 242, 239, 255), 0.14);
-  color: rgb(var(--status-rgb, 242, 239, 255));
+  border-color: rgba(var(--status-rgb, 249, 233, 242), 0.55);
+  background-color: rgba(var(--status-rgb, 249, 233, 242), 0.14);
+  color: rgb(var(--status-rgb, 249, 233, 242));
   font-size: 0.9rem;
   font-weight: 600;
 }
 
 .lib-status .input:hover:not(:disabled) {
-  border-color: rgb(var(--status-rgb, 242, 239, 255));
+  border-color: rgb(var(--status-rgb, 249, 233, 242));
 }
 
 .lib-status .input:disabled {
@@ -503,8 +481,8 @@
   gap: 0.35rem;
   padding: 0.2rem 0.65rem;
   border-radius: 999px;
-  background: rgba(255, 126, 184, 0.14);
-  color: var(--pink);
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent);
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -512,17 +490,14 @@
 .lib-rating-icon {
   width: 0.9rem;
   height: 0.9rem;
-  fill: var(--pink);
-}
-
-/* Моя оцінка відрізняється від загального рейтингу гри кольором */
-.lib-rating-pill-mine {
-  background: rgba(154, 140, 255, 0.16);
-  color: #cfc8ff;
-}
-
-.lib-rating-pill-mine .lib-rating-icon {
   fill: var(--accent);
+}
+
+/* Моя оцінка відрізняється від загального рейтингу гри рамкою без заливки */
+.lib-rating-pill-mine {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.5);
+  color: var(--text);
 }
 
 .lib-actions {
@@ -644,17 +619,12 @@
 }
 
 @media (max-width: 700px) {
-  .library-row-filter {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .library-filters-label {
-    width: auto;
+  .status-tabs {
+    gap: 0.25rem 1.2rem;
   }
 
   .status-tab {
-    padding: 0.5rem 0.1rem;
+    padding: 0.5rem 0;
   }
 
   .tag-filter {

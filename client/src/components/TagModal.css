@@ -5,7 +5,7 @@
   display: flex;
   padding: 1rem;
   overflow-y: auto;
-  background: rgba(3, 2, 12, 0.78);
+  background: var(--overlay);
   animation: tag-modal-fade 0.2s ease both;
 }
 
@@ -15,7 +15,7 @@
   margin: auto;
   border: 1px solid var(--line);
   border-radius: 1.3rem;
-  background: #120c34;
+  background: var(--panel);
   box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.5);
   color-scheme: dark;
   animation: tag-modal-rise 0.25s ease both;

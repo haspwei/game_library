@@ -14,13 +14,13 @@ const POINTER_EASING = 0.05
 
 const WHITE = { r: 255, g: 255, b: 255 }
 
-// Відтінки зірок: більшість білі, решта з легким кольором
+// Відтінки зірок: більшість білі, решта з легким рожевим кольором
 const STAR_TINTS = [
   WHITE,
   WHITE,
-  { r: 205, g: 195, b: 255 },
-  { r: 255, g: 205, b: 232 },
-  { r: 195, g: 228, b: 255 },
+  { r: 255, g: 214, b: 235 },
+  { r: 244, g: 184, b: 211 },
+  { r: 255, g: 240, b: 247 },
 ]
 
 // Створює масив зірок. depth від 0.1 до 1: чим більше, тим сильніше зірка зсувається
@@ -224,9 +224,6 @@ export default function Background() {
 
   return (
     <div className="background" aria-hidden="true">
-      <div className="nebula nebula-violet"></div>
-      <div className="nebula nebula-pink"></div>
-      <div className="nebula nebula-blue"></div>
       <canvas ref={canvasRef} className="background-stars"></canvas>
     </div>
   )

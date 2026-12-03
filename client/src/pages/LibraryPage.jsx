@@ -338,62 +338,57 @@ export default function LibraryPage() {
             </select>
           </div>
 
-          <div className="library-row-filter">
-            <span className="library-filters-label">Status</span>
-            <div className="status-tabs" role="group" aria-label="Filter by status">
+          <div className="status-tabs" role="group" aria-label="Filter by status">
+            <button
+              type="button"
+              className={statusFilter === '' ? 'status-tab status-tab-active' : 'status-tab'}
+              aria-pressed={statusFilter === ''}
+              onClick={() => chooseStatus('')}
+            >
+              All
+              <span className="status-tab-count">{items.length}</span>
+            </button>
+            {STATUS_OPTIONS.map((option) => (
               <button
                 type="button"
-                className={statusFilter === '' ? 'status-tab status-tab-active' : 'status-tab'}
-                aria-pressed={statusFilter === ''}
-                onClick={() => chooseStatus('')}
+                key={option.value}
+                data-status={option.value}
+                className={
+                  statusFilter === option.value ? 'status-tab status-tab-active' : 'status-tab'
+                }
+                aria-pressed={statusFilter === option.value}
+                onClick={() => chooseStatus(option.value)}
               >
-                All ({items.length})
+                {option.label}
+                <span className="status-tab-count">{statusCounts[option.value] ?? 0}</span>
               </button>
-              {STATUS_OPTIONS.map((option) => (
-                <button
-                  type="button"
-                  key={option.value}
-                  data-status={option.value}
-                  className={
-                    statusFilter === option.value ? 'status-tab status-tab-active' : 'status-tab'
-                  }
-                  aria-pressed={statusFilter === option.value}
-                  onClick={() => chooseStatus(option.value)}
-                >
-                  {option.label} ({statusCounts[option.value] ?? 0})
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
 
           {tagStats.length > 0 && (
-            <div className="library-row-filter">
-              <span className="library-filters-label">Tags</span>
-              <div className="tag-filters" role="group" aria-label="Filter by tag">
-                {tagStats.map((tag) => (
-                  <button
-                    type="button"
-                    key={tag.id}
-                    className={
-                      activeTags.includes(tag.name)
-                        ? 'tag-filter tag-filter-active'
-                        : 'tag-filter'
-                    }
-                    aria-pressed={activeTags.includes(tag.name)}
-                    onClick={() => toggleTag(tag.name)}
-                  >
-                    {tag.name} ({tag.count})
-                  </button>
-                ))}
+            <div className="tag-filters" role="group" aria-label="Filter by tag">
+              {tagStats.map((tag) => (
                 <button
                   type="button"
-                  className="library-link"
-                  aria-expanded={tagsOpen}
-                  onClick={() => setTagsOpen(!tagsOpen)}
+                  key={tag.id}
+                  className={
+                    activeTags.includes(tag.name) ? 'tag-filter tag-filter-active' : 'tag-filter'
+                  }
+                  aria-pressed={activeTags.includes(tag.name)}
+                  onClick={() => toggleTag(tag.name)}
                 >
-                  {tagsOpen ? 'Hide tag manager' : 'Manage tags'}
+                  {tag.name}
+                  <span className="tag-filter-count">{tag.count}</span>
                 </button>
-              </div>
+              ))}
+              <button
+                type="button"
+                className="library-link"
+                aria-expanded={tagsOpen}
+                onClick={() => setTagsOpen(!tagsOpen)}
+              >
+                {tagsOpen ? 'Hide tag manager' : 'Manage tags'}
+              </button>
             </div>
           )}
 

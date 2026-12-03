@@ -1,28 +1,37 @@
 :root {
-  --bg: #03020c;
-  --bg-soft: #0e0830;
-  --text: #f2efff;
-  --text-muted: #a8a3d4;
+  --bg: #110a10;
+  --bg-soft: #1b1119;
+  --text: #f9e9f2;
+  --text-muted: #b3a0ac;
   /* Фон карток і панелей напівпрозорий: зірки фону ледь проглядають.
-     Під великими блоками додається розмиття, тому текст лишається читабельним.
      Поля вводу щільніші за картку, на якій лежать */
-  --card: rgba(22, 15, 64, 0.72);
-  --field: rgba(28, 20, 78, 0.88);
-  --line: rgba(255, 255, 255, 0.13);
-  --hover: rgba(255, 255, 255, 0.08);
-  --accent: #9a8cff;
-  --accent-dark: #0d0a28;
-  --pink: #ff7eb8;
-  --glow: rgba(154, 140, 255, 0.35);
-  --header-bg: rgba(5, 3, 20, 0.72);
-  --skeleton: rgba(255, 255, 255, 0.08);
+  --card: rgba(28, 18, 26, 0.8);
+  --field: rgba(32, 22, 30, 0.92);
+  --line: rgba(255, 230, 245, 0.12);
+  --hover: rgba(255, 230, 245, 0.07);
+  --accent: #f4b8d3;
+  /* Складові акцентного кольору для напівпрозорих фонів і рамок: rgba(var(--accent-rgb), 0.2) */
+  --accent-rgb: 244, 184, 211;
+  --accent-dark: #1a0f17;
+  /* Другий колір градієнтів збігається з акцентним, тому градієнти однотонні */
+  --pink: #f4b8d3;
+  --glow: rgba(244, 184, 211, 0.28);
+  --header-bg: rgba(17, 10, 16, 0.8);
+  --skeleton: rgba(255, 230, 245, 0.08);
 
-  --nebula-violet: #6a47ff;
-  --nebula-pink: #d9468f;
-  --nebula-blue: #2fb8d8;
-  --nebula-opacity: 0.55;
+  /* Колір небезпечних дій: видалення акаунта й ігор. Відрізняється від акцентного
+     рожевого, щоб такі дії одразу впадали в око */
+  --danger: #ff5d5d;
+  --danger-rgb: 255, 93, 93;
 
-  --moon-dark: #2a1f6b;
+  /* Суцільний фон вікон і меню, затемнення під ними, колір тексту тегів */
+  --panel: #1a1119;
+  --overlay: rgba(8, 4, 8, 0.78);
+  --tag-text: #f9d3e6;
+
+  /* Кольори заглушки обкладинки, поки зображення вантажиться або його немає */
+  --moon-dark: #4a2339;
+  --nebula-pink: #8a4566;
 
   --font-title: 'Fraunces', Georgia, serif;
   --font-text: 'DM Sans', system-ui, sans-serif;
@@ -45,7 +54,7 @@ html {
   font-size: 15px;
   scroll-padding-top: var(--navbar-height);
   scrollbar-width: thin;
-  scrollbar-color: rgba(154, 140, 255, 0.45) transparent;
+  scrollbar-color: rgba(var(--accent-rgb), 0.4) transparent;
 }
 
 @media (min-width: 641px) {
@@ -68,11 +77,11 @@ html {
 
 ::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(154, 140, 255, 0.35);
+  background: rgba(var(--accent-rgb), 0.35);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(154, 140, 255, 0.55);
+  background: rgba(var(--accent-rgb), 0.55);
 }
 
 ::-webkit-scrollbar-track {
@@ -80,14 +89,14 @@ html {
 }
 
 ::selection {
-  background: rgba(154, 140, 255, 0.4);
+  background: rgba(var(--accent-rgb), 0.4);
   color: var(--text);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(ellipse 120% 70% at 50% -10%, var(--bg-soft), var(--bg) 62%) fixed, var(--bg);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-text);
   font-size: 1rem;
@@ -120,6 +129,17 @@ p {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* Літера в кружку аватара обрізається по висоті великої літери,
+   тому центрується точно, незалежно від метрик шрифту.
+   Працює в Chrome, Edge і Safari */
+.navbar-avatar > span,
+.profile-avatar > span,
+.comment-avatar > span {
+  display: block;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
 }
 
 /* Каркас сторінки: підвал завжди внизу, навіть якщо контенту мало */
@@ -187,36 +207,17 @@ p {
   background-color: var(--hover);
 }
 
-/* Кольорова кнопка. Основний градієнт лежить на самій кнопці, а зворотний
-   на псевдоелементі: при наведенні він плавно проявляється поверх.
-   isolation тримає псевдоелемент під текстом і всередині кнопки */
+/* Кольорова кнопка: однотонна заливка, при наведенні трохи світлішає */
 .button-primary {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(120deg, var(--accent), var(--pink));
+  background: var(--accent);
   color: var(--accent-dark);
-  box-shadow: 0 0.5rem 1.9rem var(--glow);
-  transition: transform 0.15s, box-shadow 0.2s;
-}
-
-.button-primary::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(120deg, var(--pink), var(--accent));
-  opacity: 0;
-  transition: opacity 0.4s;
+  box-shadow: none;
+  transition: transform 0.15s, background-color 0.2s;
 }
 
 .button-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 0.75rem 2.25rem var(--glow);
-}
-
-.button-primary:hover::before {
-  opacity: 1;
+  background-color: #fac9de;
 }
 
 .button-large {
@@ -247,7 +248,7 @@ p {
 }
 
 .input:hover {
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 230, 245, 0.25);
 }
 
 .input:focus-visible {
@@ -262,7 +263,7 @@ select.input {
   -webkit-appearance: none;
   appearance: none;
   padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a8a3d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23b3a0ac' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.85rem center;
   background-size: 1rem 1rem;
@@ -272,7 +273,7 @@ select.input {
 /* Розкритий список варіантів: системний список малює власний фон,
    тому колір тексту й фону задаємо явно */
 .input option {
-  background-color: #120c34;
+  background-color: #1e151c;
   color: var(--text);
 }
 
@@ -300,26 +301,14 @@ select.input {
   margin: 0;
 }
 
-/* Статичний фон внутрішніх сторінок. Без canvas і розмиття, тому майже не
-   навантажує пристрій. Складається з чотирьох плям туманності в кутах
-   і діагональної смуги світла. Головна сторінка використовує окремий анімований фон */
+/* Статичний фон внутрішніх сторінок: лише зірки на однотонному тлі.
+   Без canvas і розмиття, тому майже не навантажує пристрій.
+   Головна сторінка використовує окремий анімований фон */
 .page-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(70rem 44rem at 8% -10%, rgba(106, 71, 255, 0.42), transparent 62%),
-    radial-gradient(56rem 38rem at 100% 100%, rgba(217, 70, 143, 0.3), transparent 62%),
-    radial-gradient(44rem 30rem at 95% 8%, rgba(47, 184, 216, 0.18), transparent 62%),
-    radial-gradient(40rem 26rem at 40% 108%, rgba(106, 71, 255, 0.2), transparent 62%),
-    linear-gradient(
-      115deg,
-      transparent 28%,
-      rgba(154, 140, 255, 0.07) 46%,
-      rgba(255, 126, 184, 0.06) 56%,
-      transparent 72%
-    );
 }
 
 /* Дрібні зірки: десять точок у плитці 360px, яка повторюється.
@@ -331,26 +320,26 @@ select.input {
   background-image:
     radial-gradient(1.2px 1.2px at 24px 40px, rgba(255, 255, 255, 0.95), transparent),
     radial-gradient(1.2px 1.2px at 150px 22px, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(1.8px 1.8px at 260px 70px, rgba(205, 195, 255, 0.95), transparent),
+    radial-gradient(1.8px 1.8px at 260px 70px, rgba(255, 214, 235, 0.95), transparent),
     radial-gradient(1.2px 1.2px at 330px 150px, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(1.2px 1.2px at 90px 130px, rgba(195, 228, 255, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 90px 130px, rgba(255, 226, 240, 0.85), transparent),
     radial-gradient(1.8px 1.8px at 200px 210px, rgba(255, 255, 255, 0.9), transparent),
-    radial-gradient(1.2px 1.2px at 40px 270px, rgba(255, 205, 232, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 40px 270px, rgba(244, 184, 211, 0.85), transparent),
     radial-gradient(1.2px 1.2px at 140px 320px, rgba(255, 255, 255, 0.7), transparent),
     radial-gradient(1.8px 1.8px at 300px 300px, rgba(255, 255, 255, 0.95), transparent),
-    radial-gradient(1.2px 1.2px at 235px 345px, rgba(205, 195, 255, 0.8), transparent);
+    radial-gradient(1.2px 1.2px at 235px 345px, rgba(255, 214, 235, 0.8), transparent);
   background-size: 360px 360px;
   animation: page-stars-twinkle 6s ease-in-out infinite alternate;
 }
 
-/* Рідкісні маленькі чотирипроменеві іскри, як на головній. Шість іскор різного
+/* Рідкісні маленькі чотирипроменеві іскри. Шість іскор різного
    розміру й кольору лежать в одній плитці 640px, яка повторюється. Шар мерехтить
    у протифазі до дрібних зірок */
 .page-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cpath transform='translate(80 110) scale(5)' fill='%23ffffff' fill-opacity='.6' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(262 42) scale(4)' fill='%23cdc3ff' fill-opacity='.55' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(432 212) scale(6)' fill='%23ffcde8' fill-opacity='.55' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(150 392) scale(4)' fill='%23c3e4ff' fill-opacity='.6' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(542 442) scale(5)' fill='%23ffffff' fill-opacity='.55' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(330 572) scale(6)' fill='%23cdc3ff' fill-opacity='.5' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cpath transform='translate(80 110) scale(5)' fill='%23ffffff' fill-opacity='.6' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(262 42) scale(4)' fill='%23ffd6eb' fill-opacity='.55' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(432 212) scale(6)' fill='%23f4b8d3' fill-opacity='.55' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(150 392) scale(4)' fill='%23ffe2f0' fill-opacity='.6' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(542 442) scale(5)' fill='%23ffffff' fill-opacity='.55' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(330 572) scale(6)' fill='%23ffd6eb' fill-opacity='.5' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3C/svg%3E");
   background-size: 640px 640px;
   animation: page-stars-twinkle 9s ease-in-out infinite alternate-reverse;
 }
@@ -385,48 +374,23 @@ select.input {
   color: var(--text-muted);
 }
 
-/* Заголовки внутрішніх сторінок: крупніший білий текст з м'яким світінням і парою
-   маленьких іскор після нього. Іскри малюються фоном псевдоелемента і трохи
-   мерехтять. Селектор з .app-main сильніший за правила у файлах сторінок,
-   тому розмір і відступ задаються тут і не залежать від порядку підключення стилів */
+/* Заголовки внутрішніх сторінок. Селектор з .app-main сильніший за правила
+   у файлах сторінок, тому розмір і відступ задаються тут
+   і не залежать від порядку підключення стилів */
 .app-main
   :is(.catalog-title, .library-title, .recs-title, .profile-title, .game-form-title) {
   margin-bottom: 0.5rem;
   font-size: clamp(2rem, 4.8vw, 3.1rem);
   letter-spacing: -0.015em;
-  text-shadow: 0 0 2rem rgba(154, 140, 255, 0.35);
-}
-
-.app-main
-  :is(.catalog-title, .library-title, .recs-title, .profile-title, .game-form-title)::after {
-  content: '';
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  margin-left: 0.2em;
-  vertical-align: 0.5em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath transform='translate(10 18) scale(9)' fill='%239a8cff' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(22 7) scale(5)' fill='%23ff7eb8' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3C/svg%3E") no-repeat center / contain;
-  animation: title-twinkle 4s ease-in-out infinite alternate;
-}
-
-@keyframes title-twinkle {
-  from {
-    opacity: 0.55;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.05);
-  }
 }
 
 /* Розмиття фону під великими блоками. Розмивається те, що лежить за блоком
-   (зірки й туманність), тому напівпрозорий фон не заважає читати текст.
+   (зірки), тому напівпрозорий фон не заважає читати текст.
    На картках ігор розмиття не вмикається: їх багато на сторінці,
-   і воно сповільнювало б слабші пристрої */
+   і воно сповільнювало б слабші пристрої. Панель фільтрів без фону,
+   тому розмиття їй не потрібне */
 .app-main
   :is(
-    .filters,
     .profile-card,
     .game-form,
     .reset-card,

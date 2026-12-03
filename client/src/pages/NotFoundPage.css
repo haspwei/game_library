@@ -10,7 +10,6 @@
   font-size: clamp(4rem, 14vw, 8rem);
   font-weight: 700;
   line-height: 1;
-  text-shadow: 0 0 2rem var(--glow), 0 0 5rem rgba(154, 140, 255, 0.25);
 }
 
 .notfound-title {

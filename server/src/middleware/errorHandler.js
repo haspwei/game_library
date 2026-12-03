@@ -7,8 +7,8 @@ export function notFound(req, res) {
 // (Express 5 передає їх сюди сам, try/catch у контролерах не потрібен).
 // Помилки розбору тіла запиту мають свої відповіді, решта дає 500.
 // Деталі пишемо лише в консоль сервера, користувач бачить загальне повідомлення.
-// Параметр next обов'язковий: за ним Express розпізнає обробник помилок
-export function errorHandler(err, req, res, next) {
+// Четвертий параметр обов'язковий: за ним Express розпізнає обробник помилок
+export function errorHandler(err, req, res, _next) {
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'Request body is not valid JSON' });
   }

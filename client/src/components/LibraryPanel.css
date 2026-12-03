@@ -29,7 +29,7 @@
 
 /* Статус у кольорі: r, g, b задаються за значенням data-status */
 .library-status {
-  --status-rgb: 242, 239, 255;
+  --status-rgb: 249, 233, 242;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -65,10 +65,10 @@
 .library-tag {
   max-width: 100%;
   padding: 0.25rem 0.75rem;
-  border: 1px solid rgba(154, 140, 255, 0.4);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
   border-radius: 999px;
-  background: rgba(154, 140, 255, 0.12);
-  color: #cfc8ff;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--tag-text);
   font-size: 0.85rem;
   overflow-wrap: anywhere;
 }

@@ -7,7 +7,7 @@
   display: flex;
   padding: 1rem;
   overflow-y: auto;
-  background: rgba(3, 2, 12, 0.78);
+  background: var(--overlay);
   animation: auth-fade 0.2s ease both;
 }
 
@@ -19,7 +19,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 1.3rem;
-  background: #120c34;
+  background: var(--panel);
   box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.5);
   color-scheme: dark;
   animation: auth-rise 0.25s ease both;
@@ -258,18 +258,13 @@
   padding: 0.85rem 1.25rem;
 }
 
-/* Неактивна кнопка: той самий градієнт, але напівпрозорий і без реакції
+/* Неактивна кнопка: той самий колір, але напівпрозорий і без реакції
    на наведення курсора */
 .auth-dialog .auth-submit:disabled,
 .auth-dialog .auth-submit:disabled:hover {
   opacity: 0.55;
   cursor: not-allowed;
   transform: none;
-  box-shadow: 0 0.5rem 1.9rem var(--glow);
-}
-
-.auth-dialog .auth-submit:disabled::before {
-  opacity: 0;
 }
 
 @media (max-width: 560px) {

@@ -1,5 +1,5 @@
-/* Нижня межа шапки це тонка лінія-градієнт, яка згасає до країв.
-   Вона малюється псевдоелементом, а не рамкою, бо рамка не вміє згасати */
+/* Нижня межа шапки це тонка однотонна лінія.
+   Вона малюється псевдоелементом, щоб не впливати на розміри шапки */
 .navbar {
   position: sticky;
   top: 0;
@@ -16,13 +16,7 @@
   bottom: 0;
   left: 0;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(154, 140, 255, 0.5) 30%,
-    rgba(255, 126, 184, 0.4) 70%,
-    transparent
-  );
+  background: var(--line);
   pointer-events: none;
 }
 
@@ -61,21 +55,15 @@
   white-space: nowrap;
 }
 
-/* Файл logo.svg задає лише форму іконки, а колір дає градієнт сайту:
-   маска пропускає градієнт тільки там, де в SVG є лінії.
-   При наведенні навколо значка з'являється м'яке світіння */
+/* Файл logo.svg задає лише форму іконки, а колір дає заливка:
+   маска пропускає її тільки там, де в SVG є лінії */
 .navbar-logo-icon {
   flex-shrink: 0;
   width: 2.25rem;
   height: 2.25rem;
-  background: linear-gradient(135deg, var(--accent), var(--pink));
+  background: var(--accent);
   -webkit-mask: url('/images/logo.svg') center / contain no-repeat;
   mask: url('/images/logo.svg') center / contain no-repeat;
-  transition: filter 0.3s;
-}
-
-.navbar-logo:hover .navbar-logo-icon {
-  filter: drop-shadow(0 0 0.5rem rgba(154, 140, 255, 0.7));
 }
 
 .navbar-logo-text {
@@ -84,7 +72,7 @@
   text-overflow: ellipsis;
 }
 
-/* Активний пункт позначений маленькою світною крапкою під текстом */
+/* Активний пункт позначений тонкою рискою під текстом */
 .navbar-link {
   position: relative;
   padding: 0.4rem 0.15rem;
@@ -102,14 +90,12 @@
 .navbar-link.active::after {
   content: '';
   position: absolute;
-  bottom: -0.15rem;
-  left: 50%;
-  width: 0.3rem;
-  height: 0.3rem;
-  margin-left: -0.15rem;
-  border-radius: 50%;
+  right: 0;
+  bottom: -0.2rem;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
   background: var(--accent);
-  box-shadow: 0 0 0.6rem var(--accent);
 }
 
 .navbar-actions {
@@ -167,9 +153,7 @@
   transform: rotate(180deg);
 }
 
-/* Літера аватара лежить у власному span, який займає весь кружечок.
-   Flex із нульовим міжрядковим інтервалом і невеликим зсувом униз
-   компенсує те, що шрифт має більший відступ знизу, ніж зверху */
+/* Кружок аватара. Літера в ньому центрується правилом з index.css */
 .navbar-avatar {
   display: grid;
   flex-shrink: 0;
@@ -178,21 +162,11 @@
   height: 2rem;
   overflow: hidden;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--pink));
+  background: var(--accent);
   color: var(--accent-dark);
   font-size: 0.9rem;
   font-weight: 700;
   line-height: 1;
-}
-
-.navbar-avatar > span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  line-height: 1;
-  padding-top: 0.08em;
 }
 
 .navbar-avatar-image {
@@ -212,9 +186,9 @@
   z-index: 20;
   width: min(18rem, calc(100vw - 2rem));
   padding: 0.5rem;
-  border: 1px solid #2c2370;
+  border: 1px solid var(--line);
   border-radius: 1.2rem;
-  background: #130d38;
+  background: var(--panel);
   box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.55);
   animation: dropdown-in 0.15s ease both;
 }
@@ -243,7 +217,7 @@
   width: 3rem;
   height: 3rem;
   font-size: 1.15rem;
-  box-shadow: 0 0 0 2px #130d38, 0 0 0 3.5px var(--accent);
+  box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px var(--accent);
 }
 
 .user-dropdown-text {
@@ -271,8 +245,8 @@
   margin-top: 0.4rem;
   padding: 0.1rem 0.6rem;
   border-radius: 999px;
-  background: #2a2070;
-  color: #cfc8ff;
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -282,7 +256,7 @@
 .user-dropdown-divider {
   height: 1px;
   margin: 0 0.4rem 0.4rem;
-  background: #2c2370;
+  background: var(--line);
 }
 
 .user-dropdown-item {
@@ -303,7 +277,7 @@
 }
 
 .user-dropdown-item:hover {
-  background: #1d1552;
+  background: #261a24;
 }
 
 .user-dropdown-tile {
@@ -313,9 +287,9 @@
   width: 2rem;
   height: 2rem;
   border-radius: 0.6rem;
-  background: #251c62;
+  background: #2f212c;
   color: var(--accent);
-  transition: background 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .user-dropdown-icon {
@@ -323,9 +297,9 @@
   height: 1rem;
 }
 
-/* При наведенні плашка заливається градієнтом сайту, а для виходу рожевим */
+/* При наведенні плашка заливається акцентним кольором, а для виходу червонуватим */
 .user-dropdown-item:hover .user-dropdown-tile {
-  background: linear-gradient(135deg, var(--accent), var(--pink));
+  background: var(--accent);
   color: var(--accent-dark);
 }
 
@@ -382,7 +356,7 @@
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(3, 2, 12, 0.6);
+  background: rgba(8, 4, 8, 0.65);
   animation: drawer-fade 0.2s ease both;
 }
 
@@ -396,10 +370,10 @@
   display: flex;
   flex-direction: column;
   width: min(21rem, 90vw);
-  border-left: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(18, 12, 52, 0.82);
-  -webkit-backdrop-filter: blur(20px) saturate(1.3);
-  backdrop-filter: blur(20px) saturate(1.3);
+  border-left: 1px solid var(--line);
+  background: rgba(22, 14, 21, 0.9);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   box-shadow: -1rem 0 2.5rem rgba(0, 0, 0, 0.4);
   color-scheme: dark;
   animation: drawer-slide 0.25s ease both;
@@ -436,7 +410,6 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* Після назви стоїть маленька іскра, така сама, як у заголовках сторінок */
 .drawer-title {
   color: var(--text);
   font-family: var(--font-title);
@@ -444,16 +417,6 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.1;
-}
-
-.drawer-title::after {
-  content: '';
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  margin-left: 0.2em;
-  vertical-align: 0.45em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath transform='translate(10 18) scale(9)' fill='%239a8cff' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3Cpath transform='translate(22 7) scale(5)' fill='%23ff7eb8' d='M0-1C.08-.3.3-.08 1 0 .3.08.08.3 0 1-.08.3-.3.08-1 0-.3-.08-.08-.3 0-1Z'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 .drawer-close {
@@ -489,7 +452,7 @@
 }
 
 /* Пункти меню: округлі плашки з іконкою зліва й стрілкою справа. Активний пункт
-   має рамку, заливку акцентного кольору, а його іконка стає градієнтною.
+   має рамку й заливку акцентного кольору, а його іконка заповнена.
    Стрілка малюється маскою, тому бере колір тексту */
 .drawer-link {
   display: flex;
@@ -499,7 +462,7 @@
   padding: 0.55rem 0.75rem 0.55rem 0.6rem;
   border: 1px solid transparent;
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 230, 245, 0.04);
   color: var(--text-muted);
   font-size: 1.02rem;
   font-weight: 500;
@@ -513,9 +476,9 @@
   width: 2.3rem;
   height: 2.3rem;
   border-radius: 0.7rem;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 230, 245, 0.08);
   color: var(--accent);
-  transition: background 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .drawer-link-icon {
@@ -540,19 +503,19 @@
 }
 
 .drawer-link:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 230, 245, 0.09);
   color: var(--text);
 }
 
 .drawer-link.active {
-  border-color: rgba(154, 140, 255, 0.55);
-  background: rgba(154, 140, 255, 0.2);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.14);
   color: var(--text);
   font-weight: 700;
 }
 
 .drawer-link.active .drawer-link-tile {
-  background: linear-gradient(135deg, var(--accent), var(--pink));
+  background: var(--accent);
   color: var(--accent-dark);
 }
 
@@ -588,7 +551,7 @@
   padding: 0.9rem;
   border: 1px solid var(--line);
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 230, 245, 0.06);
 }
 
 .drawer-user .navbar-avatar {

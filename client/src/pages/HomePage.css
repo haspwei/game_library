@@ -1,148 +1,92 @@
-/* Головний екран. Розмір місяця задається змінною --moon-size:
-   від неї залежать і положення місяця, і відступ над текстом.
-   overflow-x: clip ховає свічення місяця за краями екрана без горизонтального скролу */
-.hero {
-  --moon-size: min(78vw, 38.75rem);
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: calc(100svh - var(--navbar-height));
-  padding: calc(var(--moon-size) * 0.4) 0 5.6rem;
+/* Страховка від горизонтального скролу: усе, що виходить за межі сторінки, обрізається */
+.home {
   overflow-x: clip;
-  text-align: center;
 }
 
-/* Місяць наполовину виходить за верх сторінки, шапка його частково закриває */
-.hero-moon {
+/* Головний екран. На широких екранах місяць стоїть ліворуч і частково виходить за край,
+   текст правіше. Місяць менший за половину екрана, тому вони не перекриваються */
+.home-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--navbar-height));
+  padding: 3rem 0 4rem;
+  overflow-x: clip;
+}
+
+.home-moon {
   position: absolute;
-  top: calc(var(--moon-size) * -0.5);
-  left: 50%;
-  width: var(--moon-size);
-  height: var(--moon-size);
-  margin-left: calc(var(--moon-size) / -2);
+  top: 50%;
+  left: -6vw;
+  width: min(46vw, 40rem);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
   pointer-events: none;
-  animation: moon-rise 2.4s ease-out both, moon-float 10s ease-in-out 2.4s infinite alternate;
+  animation: home-moon-rise 2.2s ease-out both, home-moon-float 11s ease-in-out 2.2s infinite alternate;
 }
 
 /* Свічення навколо місяця, яке повільно пульсує */
-.hero-moon::after {
+.home-moon::after {
   content: '';
   position: absolute;
-  inset: -28%;
+  inset: -22%;
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(closest-side, var(--glow), transparent);
-  animation: moon-glow 6s ease-in-out infinite alternate;
+  animation: home-moon-glow 6s ease-in-out infinite alternate;
 }
 
-/* object-fit зберігає пропорції картинки. Нижня частина місяця плавно зникає */
-.hero-moon-image {
+/* Правий край місяця плавно зникає, щоб він не впирався в текст */
+.home-moon-image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  -webkit-mask-image: linear-gradient(#000 62%, transparent 100%);
-  mask-image: linear-gradient(#000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(100deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(100deg, #000 55%, transparent 100%);
 }
 
-@keyframes moon-rise {
+@keyframes home-moon-rise {
   from {
-    transform: translateY(-4rem);
     opacity: 0;
+    transform: translateY(-46%);
   }
   to {
-    transform: none;
     opacity: 1;
+    transform: translateY(-50%);
   }
 }
 
-@keyframes moon-float {
+@keyframes home-moon-float {
   to {
-    transform: translateY(1.25rem);
+    transform: translateY(-47%);
   }
 }
 
-@keyframes moon-glow {
+@keyframes home-moon-glow {
   from {
     opacity: 0.55;
     transform: scale(0.94);
   }
   to {
     opacity: 1;
-    transform: scale(1.08);
+    transform: scale(1.06);
   }
 }
 
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 47.5rem;
-}
-
-/* Градієнт складається з двох однакових половин, а картинка вдвічі ширша за заголовок.
-   Анімація зсуває її рівно на одну половину, тому кінцевий кадр збігається
-   з початковим і блиск біжить по колу зліва направо без стрибків.
-   Заливка текстом існує лише всередині блоку, тому нижній відступ
-   потрібен, щоб градієнт покривав нижні виступи літер (g, y, p). Зменшений
-   margin-bottom компенсує його, і відстань до підзаголовка лишається незмінною */
-.hero-title {
-  margin-bottom: calc(1.25rem - 0.15em);
-  padding-bottom: 0.15em;
-  font-family: var(--font-title);
-  font-size: clamp(2rem, 7.5vw, 5rem);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  background: linear-gradient(
-    90deg,
-    var(--text) 0%,
-    var(--text) 14%,
-    var(--accent) 22%,
-    var(--pink) 28%,
-    var(--text) 36%,
-    var(--text) 50%,
-    var(--text) 64%,
-    var(--accent) 72%,
-    var(--pink) 78%,
-    var(--text) 86%,
-    var(--text) 100%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: fade-up 0.9s ease both, title-shine 9s linear infinite;
-}
-
-@keyframes title-shine {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0 0;
-  }
-}
-
-.hero-text {
-  max-width: 32.5rem;
-  margin: 0 auto 2.1rem;
-  color: var(--text-muted);
-  font-size: 1.15rem;
-  animation: fade-up 0.9s ease 0.2s both;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  animation: fade-up 0.9s ease 0.4s both;
-}
-
-@keyframes fade-up {
+@keyframes home-fade {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes home-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.4rem);
   }
   to {
     opacity: 1;
@@ -150,20 +94,88 @@
   }
 }
 
-/* Популярні ігри */
-.games-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.75rem), 1fr));
-  gap: 1.25rem;
+.home-hero-box {
+  position: relative;
+  width: min(100%, 40rem);
+  margin-left: auto;
 }
 
-.section-more {
-  margin-top: 1.75rem;
-  text-align: center;
+/* Лозунг у три рядки зі сходинкою вправо. Розмір шрифту залежить від ширини вікна,
+   тому на середніх екранах текст зменшується, а не розтягується */
+.home-hero-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.75rem, 4vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.home-hero-title span {
+  display: block;
+  animation: home-up 0.9s ease both;
+}
+
+.home-hero-title span:nth-child(2) {
+  margin-left: clamp(1rem, 4vw, 3rem);
+  animation-delay: 0.12s;
+}
+
+.home-hero-title span:nth-child(3) {
+  margin-left: clamp(2rem, 8vw, 6rem);
+  color: var(--accent);
+  animation-delay: 0.24s;
+}
+
+.home-hero-text {
+  max-width: 26rem;
+  margin: 1.5rem 0 2rem clamp(1rem, 4vw, 3rem);
+  color: var(--text-muted);
+  font-size: 1.12rem;
+  animation: home-up 0.9s ease 0.4s both;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-left: clamp(1rem, 4vw, 3rem);
+  animation: home-up 0.9s ease 0.55s both;
+}
+
+/* Спільні стилі секцій */
+.home-section {
+  padding: 5rem 0;
+}
+
+/* Заголовок секції: текст ліворуч, кнопка праворуч */
+.home-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.2rem 2rem;
+  margin-bottom: 2.2rem;
+}
+
+.home-head > div {
+  min-width: 0;
+}
+
+.home-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 4.4vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.home-sub {
+  max-width: 32rem;
+  margin-top: 0.6rem;
+  color: var(--text-muted);
 }
 
 /* Повідомлення про помилку або порожній список */
-.games-message {
+.home-message {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -176,70 +188,8 @@
   text-align: center;
 }
 
-/* Три однакові картки можливостей, висота в рядку однакова */
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.feature-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 1.75rem;
-  border: 1px solid var(--line);
-  border-radius: 1.4rem;
-  background: var(--card);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  transition: transform 0.25s, border-color 0.25s;
-}
-
-.feature-card:hover {
-  transform: translateY(-0.25rem);
-  border-color: var(--accent);
-}
-
-/* Квадрат з іконкою: колір іконки задає color, фон дає свічення */
-.feature-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 3rem;
-  height: 3rem;
-  margin-bottom: 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: 0.9rem;
-  background: var(--glow);
-  color: var(--accent);
-}
-
-.feature-icon-svg {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.feature-title {
-  margin-bottom: 0.5rem;
-  font-family: var(--font-title);
-  font-size: 1.3rem;
-  line-height: 1.25;
-}
-
-.feature-text {
-  margin-bottom: 1rem;
-  color: var(--text-muted);
-}
-
-/* Теги притиснуті до низу, тому картки вирівняні між собою */
-.feature-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: auto;
-}
-
+/* Мітка жанру на сторінці гри використовує цей самий клас .chip.
+   Вибраний варіант заповнений */
 .chip {
   padding: 0.25rem 0.8rem;
   border: 1px solid var(--line);
@@ -247,88 +197,759 @@
   font-size: 0.88rem;
 }
 
-/* Вибраний тег заповнений */
 .chip-active {
   border-color: transparent;
   background: var(--text);
   color: var(--bg);
 }
 
-/* Завершальний банер. Селектор .screen.end сильніший за .screen з index.css,
-   тому знижена висота діє незалежно від порядку підключення стилів.
-   Свічення лежить позаду тексту і не реагує на кліки */
-.screen.end {
-  position: relative;
-  min-height: 75svh;
-  overflow-x: clip;
+/* Популярні ігри: головна гра ліворуч, рейтинг у панелі праворуч */
+.top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  gap: 2.5rem 3rem;
+  align-items: center;
 }
 
-.end::before {
-  content: '';
+.top-grid-single {
+  grid-template-columns: minmax(0, 19rem);
+}
+
+/* Головна гра є постером: обкладинка заповнює картку, а підписи лежать на ній знизу */
+.top-feature {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  background: var(--card);
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.top-feature:hover {
+  transform: translateY(-0.25rem);
+  border-color: var(--accent);
+}
+
+/* Співвідношення сторін 3 до 4 задає блок, а не картинка, тому велике зображення
+   лише заповнює його. Градієнт видно, поки фото вантажиться або його немає */
+.top-cover,
+.top-thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(160deg, var(--moon-dark), var(--nebula-pink));
+}
+
+.top-thumb {
+  flex-shrink: 0;
+  width: 3.2rem;
+  border-radius: 0.6rem;
+  box-shadow: 0 0.4rem 0.9rem rgba(0, 0, 0, 0.35);
+}
+
+.top-cover-image {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(90vw, 70rem);
-  height: 28rem;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, var(--glow), transparent);
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.end .container {
+/* Темне затемнення під текстом тримає його читабельним на світлих обкладинках.
+   Кольори задані явно, бо підпис лежить на фото */
+.top-info {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  padding: 4rem 1.1rem 1.1rem;
+  background: linear-gradient(transparent, rgba(17, 10, 16, 0.85) 45%, rgba(17, 10, 16, 0.97));
+  color: #f9e9f2;
+}
+
+.top-info .top-label {
+  color: #f4b8d3;
+}
+
+.top-info .top-meta {
+  color: rgba(249, 233, 242, 0.8);
+}
+
+.top-info .top-score {
+  background: rgba(244, 184, 211, 0.18);
+  color: #f4b8d3;
+}
+
+.top-label {
+  display: block;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.top-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  margin: 0.25rem 0;
+  overflow: hidden;
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.top-meta {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.home-score-icon {
+  flex-shrink: 0;
+  width: 0.9em;
+  height: 0.9em;
+  fill: currentColor;
+}
+
+.top-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  padding: 0.15rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Панель з рядками. Відступи всередині панелі не дають оцінці впиратися в її край */
+.top-list {
+  min-width: 0;
+  margin: 0;
+  padding: 0.3rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  background: var(--card);
+  list-style: none;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.top-list li:first-child .top-row {
+  border-top: 0;
+}
+
+.top-rank {
+  flex-shrink: 0;
+  width: 2.4rem;
+  color: transparent;
+  font-family: var(--font-title);
+  font-size: 2.2rem;
+  line-height: 1;
+  text-align: right;
+  -webkit-text-stroke: 1px rgba(var(--accent-rgb), 0.6);
+}
+
+.top-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.top-row-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
+.top-row:hover .top-row-name {
+  color: var(--accent);
+}
+
+.top-row-score {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Заглушка на час завантаження */
+.top-skeleton .top-cover {
+  background: var(--skeleton);
+  animation: home-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.top-skeleton-row {
+  height: 4.3rem;
+  margin: 0.45rem 0;
+  border-radius: 0.8rem;
+  background: var(--skeleton);
+  animation: home-pulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes home-pulse {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Пошук: друкується назва гри, фільтри лише для вигляду. Висота рядка фіксована */
+.find-inner {
+  margin-left: clamp(0rem, 10vw, 9rem);
+}
+
+.find-demo {
+  display: block;
+  max-width: 46rem;
+  margin-top: 2rem;
+  color: inherit;
+}
+
+.find-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  height: 3.6rem;
+  padding: 0 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  font-size: 1.15rem;
+  transition: border-color 0.2s;
+}
+
+.find-demo:hover .find-bar {
+  border-color: var(--accent);
+}
+
+.find-icon {
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--text-muted);
+}
+
+.find-typed,
+.find-placeholder {
+  flex: 1;
+  min-width: 0;
+  min-height: 1.6em;
+  overflow: hidden;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.find-placeholder {
+  color: var(--text-muted);
+}
+
+.find-typed::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: home-blink 1s steps(2) infinite;
+}
+
+@keyframes home-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.find-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.find-chips .chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.find-chips .chip:not(.chip-active) {
+  color: var(--text-muted);
+}
+
+.find-chips .chip-active {
+  font-weight: 700;
+}
+
+/* Блок про бібліотеку: текст і нерухома картка запису */
+.own {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  gap: 2.5rem 4rem;
+  align-items: center;
+}
+
+.own-text {
+  min-width: 0;
+}
+
+.own-lead {
+  max-width: 28rem;
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 1.08rem;
+}
+
+.demo {
+  min-width: 0;
+}
+
+.demo-card {
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  background: var(--card);
+}
+
+.demo-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding-bottom: 1rem;
+}
+
+/* Обкладинка реальної гри. Блок задає пропорції 3 до 4, картинка лише заповнює його,
+   літера видна, поки фото немає */
+.demo-cover {
   position: relative;
-  text-align: center;
-}
-
-.end .section-title {
-  margin-bottom: 1rem;
-  font-size: clamp(1.8rem, 5.5vw, 4rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-.end .section-subtitle {
-  margin-bottom: 2.4rem;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3.2rem;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: linear-gradient(160deg, var(--moon-dark), var(--nebula-pink));
+  color: var(--text);
+  font-family: var(--font-title);
   font-size: 1.2rem;
 }
 
-/* Планшети і телефони. Головний екран не тягнеться на всю висоту вікна,
-   заголовок іде одразу під місяцем, а вільне місце лишається внизу */
-@media (max-width: 820px) {
-  .hero {
-    --moon-size: 100vw;
-    align-items: flex-start;
+.demo-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.demo-head-text {
+  min-width: 0;
+}
+
+.demo-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.demo-list {
+  margin: 0;
+}
+
+.demo-row {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.demo-row dt {
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.demo-row dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.demo-status {
+  --status-rgb: 249, 233, 242;
+  padding: 0.22rem 0.8rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.demo-status[data-status='PLANNED'] {
+  --status-rgb: 47, 184, 216;
+}
+
+.demo-status[data-status='IN_PROGRESS'] {
+  --status-rgb: 255, 180, 84;
+}
+
+.demo-status[data-status='COMPLETED'] {
+  --status-rgb: 94, 224, 160;
+}
+
+.demo-status-active {
+  background: rgba(var(--status-rgb), 0.14);
+  box-shadow: inset 0 0 0 1px rgba(var(--status-rgb), 0.55);
+  color: rgb(var(--status-rgb));
+  font-weight: 600;
+}
+
+.demo-tag {
+  padding: 0.22rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.12);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.4);
+  color: var(--tag-text);
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+/* Зірки займають рівні колонки й стискаються разом із шириною картки */
+.demo-rating {
+  flex-wrap: nowrap;
+  gap: 0.7rem;
+}
+
+.demo-stars {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1.35rem));
+  flex: 0 1 auto;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.demo-star {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+
+.demo-star-base,
+.demo-star-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.demo-star-base {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.demo-star-fill {
+  position: absolute;
+  inset: 0;
+}
+
+.demo-star-icon {
+  fill: var(--pink);
+  color: var(--pink);
+}
+
+.demo-score {
+  flex-shrink: 0;
+  color: var(--pink);
+  font-weight: 700;
+}
+
+.demo-comment {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.demo-comment p {
+  min-width: 0;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.demo-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.demo-reco {
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 1.1rem;
+  background: rgba(var(--accent-rgb), 0.07);
+}
+
+.demo-reco-main {
+  overflow-wrap: anywhere;
+}
+
+.demo-reco-main span {
+  color: var(--accent);
+}
+
+/* Завершальний блок: центрована колонка без ліній */
+.home-end {
+  padding: 5rem 0 7rem;
+}
+
+.home-end-box {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.home-end-title {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 6vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.home-end-sub {
+  max-width: 28rem;
+  margin: 1.2rem auto 0;
+  color: var(--text-muted);
+  font-size: 1.12rem;
+}
+
+.home-end-action {
+  margin-top: 2.2rem;
+}
+
+/* Екрани до 1100px: місяць по центру над текстом, лозунг, опис і кнопки теж по центру
+   без сходинки. Заголовок підлаштовується під ширину вікна */
+@media (max-width: 1100px) {
+  .home-hero {
+    display: block;
     min-height: 0;
-    padding-bottom: 3.5rem;
+    padding: 1.5rem 0 3rem;
   }
 
-  .features-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .home-moon {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(70vw, 22rem);
+    margin: 0 auto 1.5rem;
+    transform: none;
+    animation: home-fade 1.6s ease both;
   }
 
-  .screen.end {
-    min-height: 0;
+  .home-moon-image {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .home-hero-box {
+    width: min(100%, 36rem);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .home-hero-title {
+    font-size: clamp(1.75rem, 7.4vw, 3.4rem);
+  }
+
+  /* Селектор з :nth-child(n) має таку саму вагу, як правила сходинки вище */
+  .home-hero-title span:nth-child(n) {
+    margin-left: 0;
+  }
+
+  .home-hero-text {
+    margin: 1.5rem auto 2rem;
+  }
+
+  .home-hero-actions {
+    justify-content: center;
+    margin-left: 0;
   }
 }
 
-/* Телефони: картки ігор у дві колонки, текст і відступи компактніші */
-@media (max-width: 560px) {
-  .hero-text {
-    margin-bottom: 1.6rem;
+/* Планшети і телефони: усе в одну колонку */
+@media (max-width: 820px) {
+  .home-section {
+    padding: 3.5rem 0;
+  }
+
+  .own {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Постер і рейтинг стоять поруч, постер вужчий */
+  .top-grid {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .top-info {
+    padding: 3rem 0.8rem 0.8rem;
+  }
+
+  .top-name {
+    font-size: 1.2rem;
+  }
+
+  /* Текст про бібліотеку і картка запису стоять по центру. Картка не ширша,
+     ніж на комп'ютері, а вміст усередині неї вирівняний ліворуч */
+  .own-text {
+    text-align: center;
+  }
+
+  .own-lead {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .demo {
+    justify-self: center;
+    width: min(100%, 27rem);
+  }
+
+  .top-list {
+    padding: 0.2rem 1rem;
+  }
+
+  .top-rank {
+    width: 2rem;
+    font-size: 1.9rem;
+  }
+
+  .find-inner {
+    margin-left: 0;
+  }
+
+  .find-bar {
+    height: 3.2rem;
+    padding: 0 1.1rem;
     font-size: 1rem;
   }
 
-  .end .section-subtitle {
-    margin-bottom: 1.8rem;
+  .home-end {
+    padding: 3rem 0 4.5rem;
+  }
+
+  .home-end-sub {
     font-size: 1.05rem;
   }
 
-  .games-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .home-end-action {
+    margin-top: 1.8rem;
+  }
+}
+
+/* Вузькі екрани: заголовки по центру з кнопкою під текстом, постер над рейтингом */
+@media (max-width: 640px) {
+  .home-head {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .home-head .home-sub {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .top-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .top-feature {
+    justify-self: center;
+    width: min(100%, 18rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .top-row {
     gap: 0.75rem;
   }
 
-  .feature-card {
-    padding: 1.4rem;
+  .top-rank {
+    width: 1.6rem;
+    font-size: 1.6rem;
+  }
+
+  .top-thumb {
+    width: 2.7rem;
+  }
+
+  .top-row-name {
+    font-size: 1.05rem;
+  }
+
+  .demo-card {
+    padding: 1rem;
+  }
+
+  /* Телефони: кнопка завершального блоку на всю ширину, але не ширша за 20rem */
+  .home-end {
+    padding: 2.5rem 0 3.5rem;
+  }
+
+  .home-end-action .button {
+    display: block;
+    width: 100%;
+    max-width: 20rem;
+    margin: 0 auto;
   }
 }

@@ -1,6 +1,6 @@
-/* Настільний вигляд: панель липне до верху під шапкою. Сама рамка має
-   заокруглені кути й обрізає вміст, а прокручується внутрішній блок .filters-scroll.
-   Відступ справа й зверху та знизу тримає скролбар усередині рамки, подалі від кутів.
+/* Настільний вигляд: панель без рамки й фону стоїть збоку і липне до верху під шапкою.
+   Прокручується внутрішній блок .filters-scroll. Відступи навколо нього лишають місце
+   для світіння активного поля, яке інакше обрізалось би межами блоку.
    color-scheme робить системні елементи (поля) темними */
 .filters {
   position: sticky;
@@ -8,19 +8,15 @@
   display: flex;
   flex-direction: column;
   max-height: calc(100svh - var(--navbar-height) - 2rem);
-  overflow: hidden;
-  padding: 0.75rem 0.4rem 0.75rem 0;
-  border: 1px solid var(--line);
-  border-radius: 1.2rem;
-  background: var(--card);
   color-scheme: dark;
 }
 
 .filters-scroll {
   flex: 1 1 auto;
   min-height: 0;
+  margin-left: -0.25rem;
   overflow-y: auto;
-  padding: 0.5rem 0.75rem 0.5rem 1.25rem;
+  padding: 0.25rem 0.75rem 0.5rem 0.25rem;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
 }
@@ -210,7 +206,7 @@
 .filter-option input:checked {
   border-color: transparent;
   background-color: var(--accent);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230d0a28' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231a0f17' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
 }
 
 .filter-option input:focus-visible {
@@ -269,14 +265,15 @@
   font-size: 0.9rem;
 }
 
-/* Планшети і телефони: панель виїжджає знизу поверх сторінки */
+/* Планшети і телефони: панель виїжджає знизу поверх сторінки,
+   тут вона має суцільний фон і верхню межу */
 @media (max-width: 820px) {
   .filters-backdrop {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 25;
-    background: rgba(3, 2, 12, 0.7);
+    background: var(--overlay);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.25s, visibility 0.25s;
@@ -295,9 +292,9 @@
     left: 0;
     z-index: 30;
     max-height: 85svh;
-    border-width: 1px 0 0;
+    border-top: 1px solid var(--line);
     border-radius: 1.4rem 1.4rem 0 0;
-    background: #120c34;
+    background: var(--panel);
     transform: translateY(100%);
     visibility: hidden;
     transition: transform 0.3s ease, visibility 0.3s;
@@ -306,6 +303,11 @@
   .filters-open {
     transform: none;
     visibility: visible;
+  }
+
+  .filters-scroll {
+    margin-left: 0;
+    padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
   }
 
   .filters .filters-close {
