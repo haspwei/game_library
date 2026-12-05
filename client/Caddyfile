@@ -17,7 +17,9 @@
 		root * /srv
 
 		# Обкладинки можуть мати довільне https-посилання, тому img-src дозволяє https:
-		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		# Шрифти віддаються з нашого домену. data: у font-src потрібен, бо збірка
+		# може вбудовувати дрібні файли шрифтів прямо в CSS
+		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 		header X-Content-Type-Options "nosniff"
 		header X-Frame-Options "DENY"
 		header Referrer-Policy "no-referrer"
@@ -26,6 +28,9 @@
 		# Файли збірки мають хеш в імені, решта завжди перевіряється заново
 		header Cache-Control "no-cache"
 		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+
+		# Картинки з public не мають хеша в імені, тому кешуються на тиждень без immutable
+		header /images/* Cache-Control "public, max-age=604800"
 
 		# Будь-яка адреса маршрутів застосунку (наприклад /reset-password) віддає index.html
 		try_files {path} /index.html

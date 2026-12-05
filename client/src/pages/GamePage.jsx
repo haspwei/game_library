@@ -13,6 +13,11 @@ import { getGame } from '../api/gamesApi.js'
 import { formatPlaytime } from '../utils/playtime.js'
 import './GamePage.css'
 
+// Висота місця, яке займають блок бібліотеки й оцінка авторизованого користувача:
+// два блоки по 2.5rem з відступом знизу 1.75rem. Поки токен перевіряється,
+// це місце резервується, щоб вміст нижче не зсувався, коли блоки з'являться
+const AUTH_BLOCKS_HEIGHT = '8.5rem'
+
 // Дати релізу зберігаються як північ за UTC, тому й форматуються за UTC
 const DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
@@ -199,6 +204,8 @@ export default function GamePage() {
             <AdminGameActions gameId={game.id} />
 
             {game.description && <p className="game-description">{game.description}</p>}
+
+            {authLoading && <div style={{ height: AUTH_BLOCKS_HEIGHT }} aria-hidden="true"></div>}
 
             {user && (
               <>

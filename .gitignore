@@ -1,5 +1,13 @@
-.env
 node_modules
-uploads
-dist
-local.sql
+# Keep environment variables out of version control
+.env
+.env.test
+
+/src/generated/prisma
+
+coverage
+
+# Results of end-to-end tests
+test-results/
+playwright-report/
+tests/e2e/screenshots/
