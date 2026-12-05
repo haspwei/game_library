@@ -19,22 +19,17 @@ for (const viewport of VIEWPORTS) {
     test.use({ viewport: { width: viewport.width, height: viewport.height } });
 
     test('головна, каталог і сторінка гри вміщуються в екран', async ({ page }) => {
-      const shot = (pageName) => page.screenshot({ path: `tests/e2e/screenshots/${viewport.name}-${pageName}.png` });
-
       await page.goto('/');
       await page.waitForLoadState('networkidle');
       await expectNoHorizontalScroll(page);
-      await shot('home');
 
       await page.goto('/catalog');
       await expect(page.getByRole('link', { name: /Hades/ }).first()).toBeVisible();
       await expectNoHorizontalScroll(page);
-      await shot('catalog');
 
       await page.getByRole('link', { name: /Hades/ }).first().click();
       await expect(page.getByRole('heading', { level: 1, name: 'Hades' })).toBeVisible();
       await expectNoHorizontalScroll(page);
-      await shot('game');
     });
 
     test('навігація відповідає розміру екрана', async ({ page }) => {
