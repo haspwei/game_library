@@ -1,7 +1,6 @@
 import { ApiError } from '../api/http.js'
 
 // Правила збігаються з тими, що перевіряє сервер
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const USERNAME_PATTERN = /^[\p{L}\p{N}_.-]+$/u
 
 export const EMAIL_MAX_LENGTH = 254
@@ -11,11 +10,26 @@ export const PASSWORD_MAX_LENGTH = 72
 const USERNAME_MIN_LENGTH = 3
 const PASSWORD_MIN_LENGTH = 10
 
+// Чи має адреса вигляд "частина@домен.зона": без пробілів, рівно одна @,
+// непорожня частина до неї, а в домені після першого символу є крапка,
+// за якою йдуть щонайменше два символи
+function hasEmailShape(email) {
+  if (/\s/.test(email)) return false
+
+  const parts = email.split('@')
+  if (parts.length !== 2) return false
+
+  const [local, domain] = parts
+  if (local === '') return false
+
+  return domain.slice(1, -2).includes('.')
+}
+
 // Функції перевірки повертають текст помилки або null
 export function checkEmail(email) {
   if (!email) return 'Enter your email'
   if (email.length > EMAIL_MAX_LENGTH) return 'Email is too long'
-  if (!EMAIL_PATTERN.test(email)) return 'Enter a valid email address'
+  if (!hasEmailShape(email)) return 'Enter a valid email address'
   return null
 }
 

@@ -6,7 +6,22 @@ const PAGE_SIZE = 500;
 // Ліміт IGDB: 4 запити на секунду
 const PAUSE_BETWEEN_PAGES_MS = 300;
 
+// Найбільша довжина зовнішнього тексту в рядку журналу
+const LOG_TEXT_MAX_LENGTH = 300;
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Текст із зовнішнього джерела (назва гри, відповідь IGDB) перед записом у журнал:
+// керівні символи й переноси рядків стають пробілами, щоб він не міг
+// підробити сусідній рядок журналу, а довжина обмежується
+function toLogText(value) {
+  return (
+    String(value ?? '')
+      // eslint-disable-next-line no-control-regex
+      .replace(/[\u0000-\u001F\u007F\u2028\u2029]/g, ' ')
+      .slice(0, LOG_TEXT_MAX_LENGTH)
+  );
+}
 
 // Зберігає одну гру в базі, повертає результат: created, updated, skipped або excluded
 export async function saveGame(game) {
@@ -74,7 +89,7 @@ async function loadTimes(rawGames) {
   try {
     return await fetchTimesToBeat(rawGames.map((raw) => raw.id));
   } catch (error) {
-    console.error('Playtime request failed:', error.message);
+    console.error('Playtime request failed:', toLogText(error.message));
     return null;
   }
 }
@@ -128,7 +143,7 @@ export async function runImport({
         stats[result]++;
       } catch (error) {
         stats.failed++;
-        console.error(`Failed: ${raw.name}`, error.message);
+        console.error(`Failed: ${toLogText(raw.name)}`, toLogText(error.message));
       }
       processed++;
     }

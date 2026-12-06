@@ -11,11 +11,11 @@ function getDatabaseName(url) {
 
 const name = getDatabaseName(process.env.DATABASE_URL ?? '');
 if (!name.endsWith('_test')) {
-  console.error(`The test database name must end with _test, got "${name}". Check server/.env.test`);
+  console.error('The test database name must end with _test. Check server/.env.test');
   process.exit(1);
 }
 
-console.log(`Preparing the test database "${name}"`);
+console.log('Preparing the test database');
 execSync('npx prisma db push --force-reset --accept-data-loss --skip-generate', { stdio: 'inherit' });
 
 const { prisma } = await import('../../src/db.js');

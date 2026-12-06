@@ -4,6 +4,10 @@ export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 // Ключ, під яким токен входу лежить у сховищі браузера
 const TOKEN_KEY = 'gameLibraryToken'
 
+// Токен входу це JWT з трьох частин у base64url, розділених крапками.
+// Значення іншого вигляду у сховище не потрапляє
+const TOKEN_PATTERN = /^[\w-]+\.[\w-]+\.[\w-]+$/
+
 // Подія, яку отримує AuthContext, коли сервер відхилив токен користувача
 export const UNAUTHORIZED_EVENT = 'auth:unauthorized'
 
@@ -18,6 +22,8 @@ export function getStoredToken() {
 }
 
 export function setStoredToken(token) {
+  if (typeof token !== 'string' || !TOKEN_PATTERN.test(token)) return
+
   try {
     localStorage.setItem(TOKEN_KEY, token)
   } catch {
