@@ -95,7 +95,7 @@ export default function (data) {
   sleep(1);
 }
 
-// Виконується один раз після тесту: видаляє тимчасового користувача разом з його даними
+// Виконується один раз після тесту: видаляє тимчасового користувача та його дані
 export function teardown(data) {
   http.del(`${BASE_URL}/api/profile`, JSON.stringify({ password: data.password }), {
     headers: authHeaders(data.token),
