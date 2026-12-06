@@ -66,8 +66,10 @@ export default function LibraryModal({
     }
   }
 
+  // Затемнення не є елементом керування: закриття з клавіатури виконує Escape,
+  // тому для допоміжних технологій воно позначене як декоративне
   return (
-    <div className="tag-modal-backdrop" onMouseDown={handleBackdropDown}>
+    <div className="tag-modal-backdrop" role="presentation" onMouseDown={handleBackdropDown}>
       <div className="tag-modal" role="dialog" aria-modal="true" aria-label={`Library: ${title}`}>
         <div className="tag-modal-head">
           <div className="tag-modal-heading">

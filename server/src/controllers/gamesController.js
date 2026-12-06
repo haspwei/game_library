@@ -219,7 +219,7 @@ async function findSimilarGames(game) {
 // для всіх користувачів, права на дії перевіряються окремо
 export async function getGame(req, res) {
   const rawId = req.params.id;
-  const id = /^\d+$/.test(rawId) ? Number(rawId) : NaN;
+  const id = /^\d+$/.test(rawId) ? Number(rawId) : Number.NaN;
 
   if (Number.isNaN(id) || id < 1 || id > MAX_ID) {
     return res.status(404).json({ error: GAME_NOT_FOUND });
@@ -316,9 +316,16 @@ function dateKey(value) {
   return value ? value.toISOString().slice(0, 10) : '';
 }
 
+// Порівняння рядків за кодами символів. Результат не залежить від мови і налаштувань системи
+function compareText(a, b) {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
+}
+
 // Назви як множина без урахування регістру й порядку
 function nameSetKey(names) {
-  return [...new Set(names.map((name) => lineKey(name).toLowerCase()))].sort().join('\n');
+  return [...new Set(names.map((name) => lineKey(name).toLowerCase()))].sort(compareText).join('\n');
 }
 
 // Чи змінює збереження хоча б одне з полів, які перезаписує синхронізація:

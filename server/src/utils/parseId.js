@@ -4,7 +4,7 @@ const MAX_ID = 2147483647;
 // Перетворює число або рядок із цифрами на додатний id.
 // Для будь-якого іншого значення повертає null
 export function parseId(value) {
-  let id = NaN;
+  let id = Number.NaN;
 
   if (typeof value === 'number') {
     id = value;

@@ -133,7 +133,7 @@ export default function RatingStars({ gameId, onSummary }) {
             disabled={busy}
             onClick={() => {
               setHover(null)
-              apply(() => removeRating(gameId))
+              void apply(() => removeRating(gameId))
             }}
           >
             Remove rating

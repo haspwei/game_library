@@ -58,5 +58,5 @@ process.on('unhandledRejection', (reason) => {
 // і його має перезапустити менеджер процесів
 process.on('uncaughtException', (error) => {
   console.error('Uncaught exception:', error);
-  shutdown('uncaughtException', 1);
+  void shutdown('uncaughtException', 1);
 });

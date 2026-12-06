@@ -47,8 +47,10 @@ export default function AuthModal() {
   if (authTab === 'login') form = <LoginForm />
   else if (isForgot) form = <ForgotForm />
 
+  // Затемнення не є елементом керування: закриття з клавіатури виконує Escape,
+  // тому для допоміжних технологій воно позначене як декоративне
   return (
-    <div className="auth-backdrop" onMouseDown={handleBackdropDown}>
+    <div className="auth-backdrop" role="presentation" onMouseDown={handleBackdropDown}>
       <div
         className="auth-dialog"
         role="dialog"

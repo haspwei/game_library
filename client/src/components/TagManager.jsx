@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Check, Pencil, Trash2, X } from 'lucide-react'
 import { normalizeTag, TAG_MAX_LENGTH } from '../utils/library.js'
 
@@ -11,6 +11,14 @@ export default function TagManager({ tags, onRename, onDelete }) {
   const [confirmId, setConfirmId] = useState(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const renameInputRef = useRef(null)
+
+  const editingId = editing?.id ?? null
+
+  // Поле перейменування отримує фокус один раз, коли з'являється для вибраного тегу
+  useEffect(() => {
+    if (editingId !== null) renameInputRef.current?.focus()
+  }, [editingId])
 
   function startEdit(tag) {
     setEditing({ id: tag.id, draft: tag.name })
@@ -75,12 +83,12 @@ export default function TagManager({ tags, onRename, onDelete }) {
               {isEditing ? (
                 <form className="tag-card-form" onSubmit={(event) => submitRename(event, tag)}>
                   <input
+                    ref={renameInputRef}
                     className="input"
                     type="text"
                     value={editing.draft}
                     maxLength={TAG_MAX_LENGTH}
                     aria-label={`New name for tag ${tag.name}`}
-                    autoFocus
                     disabled={busy}
                     onChange={(event) => {
                       setEditing({ id: tag.id, draft: event.target.value })

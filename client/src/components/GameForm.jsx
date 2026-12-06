@@ -69,7 +69,7 @@ function validate(values) {
 
   const playtime = values.playtime.trim()
   if (playtime) {
-    const number = /^\d+$/.test(playtime) ? Number(playtime) : NaN
+    const number = /^\d+$/.test(playtime) ? Number(playtime) : Number.NaN
     if (!Number.isInteger(number) || number < 1 || number > PLAYTIME_MAX) {
       problems.playtime = `Playtime must be a whole number of minutes from 1 to ${PLAYTIME_MAX}`
     }

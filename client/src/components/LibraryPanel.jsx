@@ -59,7 +59,7 @@ export default function LibraryPanel({ game }) {
     setInLibrary(true)
     setStatus(entry.status)
     setTags(names)
-    setSuggestions((current) => [...new Set([...current, ...names])].sort())
+    setSuggestions((current) => [...new Set([...current, ...names])].sort((a, b) => a.localeCompare(b)))
     markAdded(game.id)
   }
 

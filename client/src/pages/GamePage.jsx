@@ -176,7 +176,7 @@ export default function GamePage() {
             <h1 className="game-title">{game.title}</h1>
 
             <div className="game-facts">
-              {year && <span className="game-year">{year}</span>}
+              {year !== null && <span className="game-year">{year}</span>}
               {hasRating && (
                 <span className="game-rating">
                   <Star className="game-rating-icon" aria-hidden="true" />

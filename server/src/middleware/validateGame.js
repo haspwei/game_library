@@ -76,7 +76,7 @@ function readReleaseDate(value) {
 function readPlaytime(value) {
   if (value === undefined || value === null || value === '') return { value: null };
 
-  let number = NaN;
+  let number = Number.NaN;
   if (typeof value === 'number') number = value;
   else if (typeof value === 'string' && /^\d+$/.test(value.trim())) number = Number(value.trim());
 
