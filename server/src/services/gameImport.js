@@ -23,6 +23,18 @@ function toLogText(value) {
   );
 }
 
+// Кількість ігор з відповіді IGDB має бути невід'ємним цілим числом.
+// Інше значення означає некоректну відповідь, і імпорт зупиняється з помилкою
+function toCount(value) {
+  const count = Number(value);
+
+  if (!Number.isSafeInteger(count) || count < 0) {
+    throw new Error('IGDB returned an invalid games count');
+  }
+
+  return count;
+}
+
 // Зберігає одну гру в базі, повертає результат: created, updated, skipped або excluded
 export async function saveGame(game) {
   // Гру видалив адміністратор, повторно не додаємо
@@ -113,7 +125,7 @@ export async function runImport({
     releasedBefore: Math.floor(Date.now() / 1000),
   };
 
-  const available = await countGames(options);
+  const available = toCount(await countGames(options));
   const total = Math.min(limit, available);
   log(`IGDB has ${available} matching games. Processing ${total}.`);
 

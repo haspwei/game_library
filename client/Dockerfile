@@ -3,7 +3,8 @@ FROM node:22-bookworm-slim AS build
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci
+# Для збірки Vite скрипти встановлення пакетів не потрібні
+RUN npm ci --ignore-scripts
 
 COPY . .
 
