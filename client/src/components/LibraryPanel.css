@@ -27,27 +27,24 @@
   height: 1.1rem;
 }
 
-/* Статус у кольорі: r, g, b задаються за значенням data-status */
+/* Статус має вигляд, як список статусу в таблиці бібліотеки: прозорий фон,
+   рамка й текст кольору статусу. Форма прямокутна з м'якими кутами,
+   тому відрізняється від круглих тегів поруч. Колір задається за data-status.
+   Відступ праворуч відділяє статус від тегів */
 .library-status {
   --status-rgb: 249, 233, 242;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0.95rem;
-  border-radius: 999px;
+  min-height: 2.25rem;
+  margin-right: 0.3rem;
+  padding: 0.3rem 1rem;
+  border-radius: 0.7rem;
   background: rgba(var(--status-rgb), 0.14);
+  box-shadow: inset 0 0 0 1px rgba(var(--status-rgb), 0.55);
   color: rgb(var(--status-rgb));
   font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.library-status::before {
-  content: '';
-  flex-shrink: 0;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: rgb(var(--status-rgb));
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .library-status[data-status='PLANNED'] {
