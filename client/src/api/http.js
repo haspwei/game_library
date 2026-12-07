@@ -8,6 +8,9 @@ const TOKEN_KEY = 'gameLibraryToken'
 // Значення іншого вигляду у сховище не потрапляє
 const TOKEN_PATTERN = /^[\w-]+\.[\w-]+\.[\w-]+$/
 
+// Усі запити йдуть лише на API нашого сервера
+const API_PATH_PREFIX = '/api/'
+
 // Подія, яку отримує AuthContext, коли сервер відхилив токен користувача
 export const UNAUTHORIZED_EVENT = 'auth:unauthorized'
 
@@ -50,6 +53,18 @@ export class ApiError extends Error {
   }
 }
 
+// Шлях має починатися з /api/ і не містити сегментів, які виводять за його межі
+// або підміняють адресу сервера
+function isSafeApiPath(path) {
+  return (
+    typeof path === 'string' &&
+    path.startsWith(API_PATH_PREFIX) &&
+    !path.includes('//') &&
+    !path.includes('\\') &&
+    !path.split('/').includes('..')
+  )
+}
+
 // Відповідь 401 на запит із токеном означає, що вхід більше не дійсний: термін минув
 // або користувач вийшов в іншій вкладці. Запити входу й реєстрації не враховуються,
 // бо там 401 означає неправильні дані. Токен видаляється лише якщо в сховищі
@@ -71,6 +86,8 @@ function handleRejectedToken(path, token) {
 // Повертає JSON або викидає ApiError, яку обробляє той, хто викликав.
 // Відповідь без тіла (наприклад, 204) дає null
 async function request(method, path, { params = {}, body, signal } = {}) {
+  if (!isSafeApiPath(path)) throw new Error('Invalid API path')
+
   const query = new URLSearchParams()
 
   for (const [key, value] of Object.entries(params)) {
