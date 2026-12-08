@@ -8,6 +8,7 @@ const MAX_LIMIT = 60;
 
 // Обмеження вхідних даних, щоб надто великий запит не навантажував базу
 const MAX_SEARCH_LENGTH = 100;
+const MAX_SEARCH_WORDS = 8;
 const MAX_LIST_ITEMS = 20;
 
 // Мінімум оцінок в IGDB, щоб гра потрапила в сортування за рейтингом
@@ -68,6 +69,25 @@ function parseInteger(value, fallback, min, max) {
   return Math.min(Math.max(n, min), max);
 }
 
+// Слова пошукового запиту без розділових знаків і пробілів. Запити
+// "Detroit Become Human" і "detroit: become human" дають однаковий набір слів.
+// Слів понад MAX_SEARCH_WORDS відкидаються
+function splitSearchWords(search) {
+  return search
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .slice(0, MAX_SEARCH_WORDS);
+}
+
+// Умови для назви гри: кожне слово запиту має зустрічатися в назві,
+// порядок слів і розділові знаки не враховуються, регістр теж.
+// Запит без жодної літери чи цифри (наприклад, ":") шукається як є
+function titleConditions(search) {
+  const words = splitSearchWords(search);
+  const parts = words.length > 0 ? words : [search];
+  return parts.map((part) => ({ title: { contains: part, mode: 'insensitive' } }));
+}
+
 // GET /api/games
 // Одна сторінка каталогу. Усі параметри необов'язкові:
 // q - пошук за назвою, genre і platform - списки через кому,
@@ -80,10 +100,12 @@ export async function listGames(req, res) {
 
   // Умови відбору додаємо лише ті, що передав клієнт
   const where = {};
+  // Умови, які мають виконуватися одночасно
+  const conditions = [];
 
-  // Пошук за частиною назви без урахування регістру
+  // Пошук за словами назви без урахування регістру й розділових знаків
   const search = typeof q === 'string' ? q.trim().slice(0, MAX_SEARCH_LENGTH) : '';
-  if (search) where.title = { contains: search, mode: 'insensitive' };
+  if (search) conditions.push(...titleConditions(search));
 
   // Гра підходить, якщо має хоча б один із вибраних жанрів чи платформ
   const genres = parseList(genre);
@@ -111,10 +133,12 @@ export async function listGames(req, res) {
   // При сортуванні за рейтингом ігри з малою кількістю оцінок в IGDB не показуємо,
   // бо їхній рейтинг ненадійний. Ігри, додані вручну, не мають зовнішніх оцінок і лишаються
   if (sort.startsWith('rating_')) {
-    where.AND = [
-      { OR: [{ externalId: null }, { externalRatingCount: { gte: MIN_VOTES_FOR_RATING_SORT } }] },
-    ];
+    conditions.push({
+      OR: [{ externalId: null }, { externalRatingCount: { gte: MIN_VOTES_FOR_RATING_SORT } }],
+    });
   }
+
+  if (conditions.length) where.AND = conditions;
 
   // Другий критерій id робить порядок стабільним: ігри з однаковим
   // значенням не переходитимуть між сторінками
