@@ -76,6 +76,13 @@
   align-items: start;
 }
 
+/* Заглушка займає висоту екрана, щоб підвал не потрапляв у поле зору
+   під час завантаження. Вміст заглушки лишається вгорі */
+.game-layout-loading {
+  min-height: 100vh;
+  align-content: start;
+}
+
 .game-cover-column {
   min-width: 0;
 }

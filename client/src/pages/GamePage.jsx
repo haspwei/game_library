@@ -15,7 +15,7 @@ import './GamePage.css'
 
 // Висота місця, яке займають блок бібліотеки й оцінка авторизованого користувача:
 // два блоки по 2.5rem з відступом знизу 1.75rem. Поки токен перевіряється,
-// це місце резервується, щоб вміст нижче не зсувався, коли блоки з'являться
+// це місце резервується, щоб вміст нижче не зсунувся, коли блоки з'являться
 const AUTH_BLOCKS_HEIGHT = '8.5rem'
 
 // Дати релізу зберігаються як північ за UTC, тому й форматуються за UTC
@@ -40,10 +40,11 @@ function getYear(value) {
   return Number.isNaN(year) ? null : year
 }
 
-// Заглушка на час завантаження гри
+// Заглушка на час завантаження гри. Займає висоту екрана, щоб підвал сторінки
+// не опинявся в полі зору і не стрибав донизу, коли дані з'являться
 function GameSkeleton() {
   return (
-    <div className="game-layout" aria-hidden="true">
+    <div className="game-layout game-layout-loading" aria-hidden="true">
       <div className="game-cover-column">
         <div className="game-cover game-skeleton"></div>
       </div>
