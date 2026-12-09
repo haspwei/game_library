@@ -12,11 +12,11 @@ cd "$(dirname "$0")/.."
 dir="${BACKUP_DIR:-$HOME/backups}"
 file="${1:-}"
 
-if [ -z "$file" ]; then
+if [[ -z "$file" ]]; then
   file="$(ls -1t "$dir"/db-*.sql.gz 2>/dev/null | head -n 1 || true)"
 fi
 
-if [ -z "$file" ] || [ ! -f "$file" ]; then
+if [[ -z "$file" || ! -f "$file" ]]; then
   echo "Backup file not found in $dir" >&2
   exit 2
 fi
@@ -42,7 +42,7 @@ elapsed="$(( $(date +%s) - start ))"
 
 tables="$(psql_run -d gamelib -At -c "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename" | tr -d '\r')"
 
-if [ -z "$tables" ]; then
+if [[ -z "$tables" ]]; then
   echo "No tables found in the working database" >&2
   exit 2
 fi
@@ -56,7 +56,7 @@ for table in $tables; do
   restored_count="$(psql_run -d "$check_db" -At -c "SELECT count(*) FROM \"$table\"" | tr -d '\r')"
 
   mark=""
-  if [ "$source_count" != "$restored_count" ]; then
+  if [[ "$source_count" != "$restored_count" ]]; then
     mark="  MISMATCH"
     mismatches=$((mismatches + 1))
   fi
@@ -67,6 +67,6 @@ done
 
 echo "Restored in ${elapsed} s, tables: ${total}, mismatches: ${mismatches}"
 
-if [ "$mismatches" -ne 0 ]; then
+if [[ "$mismatches" -ne 0 ]]; then
   exit 1
 fi
