@@ -10,6 +10,20 @@ import { DEFAULT_STATUS } from '../utils/library.js'
 import { getErrorText } from '../utils/authForm.js'
 import './GameCard.css'
 
+// Обкладинка в базі має подвійний розмір. Звичайна версія лежить поруч під сусіднім
+// сегментом адреси і для екранів без високої щільності пікселів цілком достатня
+const DOUBLE_COVER_SEGMENT = '/t_cover_big_2x/'
+const SINGLE_COVER_SEGMENT = '/t_cover_big/'
+
+// Значення srcSet для обкладинки: звичайна версія для звичайних екранів,
+// подвійна для екранів з високою щільністю пікселів. Для адрес іншого вигляду
+// (наприклад, власних завантажень) повертає undefined, і діє лише src
+function getCoverSrcSet(url) {
+  if (typeof url !== 'string' || !url.includes(DOUBLE_COVER_SEGMENT)) return undefined
+  const single = url.replace(DOUBLE_COVER_SEGMENT, SINGLE_COVER_SEGMENT)
+  return `${single} 1x, ${url} 2x`
+}
+
 // Рік з дати у форматі ISO. Для відсутньої або некоректної дати повертає null
 function getYear(dateString) {
   if (!dateString) return null
@@ -73,8 +87,10 @@ function QuickAdd({ gameId }) {
   )
 }
 
-// Картка гри. Дані мають формат відповіді GET /api/games
-export default function GameCard({ game }) {
+// Картка гри. Дані мають формат відповіді GET /api/games.
+// eager вмикають для карток, які видно без прокрутки: їхня обкладинка вантажиться
+// одразу, а в решти лише коли наближається до екрана
+export default function GameCard({ game, eager = false }) {
   const genre = game.genres?.[0]?.name
   const year = getYear(game.releaseDate)
   const meta = [genre, year].filter(Boolean).join(', ')
@@ -83,7 +99,12 @@ export default function GameCard({ game }) {
   return (
     <Link to={`/games/${game.id}`} className="game-card">
       <div className="game-card-cover">
-        <SafeImage className="game-card-image" src={game.coverUrl} loading="lazy" />
+        <SafeImage
+          className="game-card-image"
+          src={game.coverUrl}
+          srcSet={getCoverSrcSet(game.coverUrl)}
+          loading={eager ? 'eager' : 'lazy'}
+        />
         <QuickAdd gameId={game.id} />
       </div>
       <h3 className="game-card-title" title={game.title}>

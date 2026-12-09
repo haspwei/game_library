@@ -7,6 +7,9 @@ import './RecommendationsPage.css'
 const SKELETON_COUNT = 12
 const PLATFORMS_SHOWN = 3
 
+// Скільки перших карток вантажать обкладинки одразу: це ті, що видно без прокрутки
+const EAGER_COUNT = 6
+
 // Головний рядок пояснення: за якими жанрами чи платформами гру запропоновано
 function describeMatch(reason) {
   if (reason.genres.length > 0) return `Because you like ${reason.genres.join(', ')}`
@@ -41,11 +44,16 @@ export default function RecommendationsPage() {
   }, [attempt])
 
   function renderContent() {
+    // Заглушка має ту саму будову, що й готовий елемент (картка і місце під підпис),
+    // щоб сторінка не стрибала при появі даних
     if (status === 'loading') {
       return (
         <div className="recs-grid" aria-busy="true">
           {Array.from({ length: SKELETON_COUNT }, (_, index) => (
-            <GameCardSkeleton key={index} />
+            <div className="recs-item" key={index}>
+              <GameCardSkeleton />
+              <div className="recs-reason-placeholder" aria-hidden="true"></div>
+            </div>
           ))}
         </div>
       )
@@ -89,9 +97,9 @@ export default function RecommendationsPage() {
 
     return (
       <div className="recs-grid">
-        {result.items.map((game) => (
+        {result.items.map((game, index) => (
           <div className="recs-item" key={game.id}>
-            <GameCard game={game} />
+            <GameCard game={game} eager={index < EAGER_COUNT} />
             <div className="recs-reason">
               <p className="recs-reason-main">{describeMatch(game.reason)}</p>
               {game.reason.basedOn && (

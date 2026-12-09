@@ -63,6 +63,12 @@
   line-height: 1.4;
 }
 
+/* Порожнє місце під підпис на час завантаження. Висота дорівнює типовому підпису
+   з трьох рядків, тому при появі даних ряди майже не змінюють висоту */
+.recs-reason-placeholder {
+  min-height: 3.9rem;
+}
+
 .recs-reason-main {
   color: var(--text);
   overflow-wrap: anywhere;
@@ -116,5 +122,9 @@
   .recs-reason {
     padding: 0 0.25rem;
     font-size: 0.8rem;
+  }
+
+  .recs-reason-placeholder {
+    min-height: 3.7rem;
   }
 }
